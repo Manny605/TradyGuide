@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guide de Trading — Du Débutant à Pro</title>
+<meta name="description" content="Formation complète au trading : marchés, analyse technique, macroéconomie, psychologie, risk management et stratégies pro — avec quiz de validation après chaque module.">
+<meta name="theme-color" content="#0b0e13">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trading Guide">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e13;
+  --bg-soft:#11151d;
+  --panel:#161b26;
+  --panel-2:#1c2230;
+  --line:#2a3244;
+  --line-soft:#222938;
+  --text:#e8ebf2;
+  --text-dim:#9aa4b8;
+  --text-faint:#6b7488;
+  --gold:#e8b352;
+  --gold-soft:rgba(232,179,82,.12);
+  --green:#3ecf8e;
+  --green-soft:rgba(62,207,142,.12);
+  --red:#f2555a;
+  --red-soft:rgba(242,85,90,.12);
+  --blue:#5b9dff;
+  --blue-soft:rgba(91,157,255,.12);
+  --purple:#b18cff;
+  --purple-soft:rgba(177,140,255,.12);
+  --orange:#ff9d5b;
+  --orange-soft:rgba(255,157,91,.12);
+  --radius:14px;
+  --sidebar-w:280px;
+  --font-display:'Fraunces',serif;
+  --font-body:'IBM Plex Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(232,179,82,.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(91,157,255,.05), transparent 60%);
+}
+::selection{background:var(--gold);color:#111}
+
+/* ---------- LAYOUT ---------- */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;position:sticky;top:0;height:100vh;
+  overflow-y:auto;background:var(--bg-soft);border-right:1px solid var(--line-soft);
+  padding:28px 18px 40px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 22px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+.brand-mark{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),#c98a2e);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:600;font-size:15px;color:#161006;
+}
+.brand h1{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.25}
+.brand span{display:block;font-family:var(--font-body);font-size:11px;font-weight:500;color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.nav-group{margin-bottom:4px}
+.nav-link{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;
+  color:var(--text-dim);text-decoration:none;font-size:13.5px;font-weight:500;
+  transition:all .15s ease;border:1px solid transparent;
+}
+.nav-link:hover{color:var(--text);background:var(--panel)}
+.nav-link.active{color:var(--text);background:var(--panel);border-color:var(--line-soft)}
+.nav-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+.nav-sub{display:none;padding:2px 0 6px 28px}
+.nav-group.open .nav-sub{display:block}
+.nav-sub a{display:block;padding:5px 8px;font-size:12.5px;color:var(--text-faint);text-decoration:none;border-radius:6px;border-left:2px solid var(--line-soft);margin:1px 0;padding-left:12px;transition:all .15s}
+.nav-sub a:hover,.nav-sub a.active{color:var(--gold);border-left-color:var(--gold)}
+.sidebar-progress{margin-top:20px;padding:14px 12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:12px}
+.sidebar-progress .label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;display:flex;justify-content:space-between}
+.progress-track{height:6px;background:var(--line-soft);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:3px;transition:width .2s}
+
+.main{flex:1;min-width:0;max-width:920px;margin:0 auto;padding:0 48px 120px}
+
+/* ---------- MOBILE TOGGLE ---------- */
+.menu-btn{display:none;position:fixed;top:calc(16px + env(safe-area-inset-top));left:16px;z-index:60;width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:18px;cursor:pointer}
+@media(max-width:980px){
+  .menu-btn{display:flex;align-items:center;justify-content:center}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s ease;box-shadow:12px 0 40px rgba(0,0,0,.5);padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .sidebar.open{transform:translateX(0)}
+  .main{padding:0 20px 100px;padding-top:calc(8px + env(safe-area-inset-top))}
+}
+
+/* ---------- HERO ---------- */
+.hero{padding:88px 0 40px;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(232,179,82,.3);padding:6px 14px;border-radius:100px;margin-bottom:22px}
+.hero h2{font-family:var(--font-display);font-size:clamp(38px,5.5vw,58px);font-weight:900;line-height:1.06;letter-spacing:-.01em}
+.hero h2 em{font-style:italic;color:var(--gold)}
+.hero p.lead{margin-top:18px;font-size:17.5px;color:var(--text-dim);max-width:640px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:36px}
+.hstat{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px}
+.hstat .num{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--gold)}
+.hstat .lbl{font-size:12px;color:var(--text-faint);margin-top:2px;line-height:1.4}
+
+/* ---------- WARNING ---------- */
+.warning-box{
+  margin:34px 0;background:linear-gradient(135deg,rgba(242,85,90,.09),rgba(242,85,90,.03));
+  border:1px solid rgba(242,85,90,.35);border-radius:var(--radius);padding:22px 24px;position:relative;
+}
+.warning-box::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--red);border-radius:2px}
+.warning-box .wtitle{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--red);font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.warning-box p{color:var(--text-dim);font-size:14.5px}
+.warning-box strong{color:var(--text)}
+
+/* ---------- SECTIONS ---------- */
+section.module{padding-top:72px}
+.module-head{margin-bottom:36px}
+.module-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:16px}
+.module-head h2{font-family:var(--font-display);font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.12;letter-spacing:-.005em}
+.module-head p.sub{margin-top:12px;color:var(--text-dim);font-size:16px;max-width:660px}
+.m1 .module-eyebrow{color:var(--blue);background:var(--blue-soft);border:1px solid rgba(91,157,255,.3)}
+.m2 .module-eyebrow{color:var(--green);background:var(--green-soft);border:1px solid rgba(62,207,142,.3)}
+.m3 .module-eyebrow{color:var(--gold);background:var(--gold-soft);border:1px solid rgba(232,179,82,.3)}
+.m4 .module-eyebrow{color:var(--orange);background:var(--orange-soft);border:1px solid rgba(255,157,91,.3)}
+.m5 .module-eyebrow{color:var(--red);background:var(--red-soft);border:1px solid rgba(242,85,90,.3)}
+.m6 .module-eyebrow{color:var(--purple);background:var(--purple-soft);border:1px solid rgba(177,140,255,.3)}
+
+h3.sub-title{font-family:var(--font-display);font-size:23px;font-weight:700;margin:52px 0 16px;display:flex;align-items:baseline;gap:12px}
+h3.sub-title .idx{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--text-faint)}
+h4{font-size:16px;font-weight:600;margin:26px 0 10px;color:var(--text)}
+p{color:var(--text-dim);margin-bottom:14px}
+p strong,li strong{color:var(--text);font-weight:600}
+ul.clean{list-style:none;margin:14px 0}
+ul.clean li{position:relative;padding-left:24px;margin-bottom:9px;color:var(--text-dim);font-size:15px}
+ul.clean li::before{content:"→";position:absolute;left:0;color:var(--gold);font-family:var(--font-mono);font-size:13px}
+ol.steps{margin:14px 0 14px 0;counter-reset:st;list-style:none}
+ol.steps li{position:relative;padding-left:38px;margin-bottom:12px;color:var(--text-dim);font-size:15px;counter-increment:st}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--gold);font-family:var(--font-mono);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+
+/* ---------- TABLES ---------- */
+.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th{background:var(--panel-2);text-align:left;padding:12px 16px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line-soft);color:var(--text-dim);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+td strong{color:var(--text)}
+.ok{color:var(--green);font-weight:600}
+.ko{color:var(--red);font-weight:600}
+.warn{color:var(--gold);font-weight:600}
+.stars{color:var(--gold);letter-spacing:2px;font-size:12px}
+
+/* ---------- CALLOUTS ---------- */
+.callout{border-radius:var(--radius);padding:18px 22px;margin:22px 0;border:1px solid;font-size:14.5px;position:relative}
+.callout .ctitle{font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.callout p{margin-bottom:8px;font-size:14.5px}
+.callout p:last-child{margin-bottom:0}
+.callout.tip{background:var(--green-soft);border-color:rgba(62,207,142,.3)}
+.callout.tip .ctitle{color:var(--green)}
+.callout.danger{background:var(--red-soft);border-color:rgba(242,85,90,.3)}
+.callout.danger .ctitle{color:var(--red)}
+.callout.key{background:var(--gold-soft);border-color:rgba(232,179,82,.3)}
+.callout.key .ctitle{color:var(--gold)}
+
+/* ---------- RECAP ---------- */
+.recap{margin:40px 0 8px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.recap .rtitle{padding:14px 22px;background:var(--panel-2);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line-soft)}
+.recap ul{list-style:none;padding:16px 22px}
+.recap li{position:relative;padding-left:26px;margin-bottom:10px;font-size:14.5px;color:var(--text-dim)}
+.recap li:last-child{margin-bottom:0}
+.recap li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+/* ---------- FORMULES ---------- */
+.formula{
+  background:#0e1219;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 24px;margin:20px 0;font-family:var(--font-mono);font-size:14px;
+  color:var(--text);overflow-x:auto;line-height:1.8;
+}
+.formula .f-label{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.formula .hl{color:var(--gold)}
+.formula .grn{color:var(--green)}
+.formula .rd{color:var(--red)}
+.formula .dim{color:var(--text-faint)}
+pre.ascii{background:#0e1219;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-family:var(--font-mono);font-size:12.5px;line-height:1.6;color:var(--text-dim);overflow-x:auto}
+pre.ascii .grn{color:var(--green)}pre.ascii .rd{color:var(--red)}pre.ascii .hl{color:var(--gold)}
+
+/* ---------- CARDS ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.card .c-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.card h5{font-size:15px;font-weight:700;margin-bottom:6px}
+.card p{font-size:13.5px;margin-bottom:0;color:var(--text-faint)}
+.card .antidote{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-soft);font-size:13px}
+.card .antidote b{color:var(--green);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- CANDLES DEMO ---------- */
+.candle-demo{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:28px 20px;margin:20px 0}
+.candle-fig{text-align:center}
+.candle-fig svg{display:block;margin:0 auto 10px}
+.candle-fig .cl{font-size:12.5px;color:var(--text-faint);max-width:150px;line-height:1.45}
+.candle-fig .cl b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+
+/* ---------- CALCULATOR ---------- */
+.calc{background:linear-gradient(160deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:28px;margin:26px 0}
+.calc h4{margin:0 0 4px;font-family:var(--font-display);font-size:20px}
+.calc .calc-sub{font-size:13px;color:var(--text-faint);margin-bottom:20px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.calc-field label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
+.calc-field input,.calc-field select{width:100%;background:#0e1219;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);font-family:var(--font-mono);font-size:14px;outline:none;transition:border-color .15s}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--gold)}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.calc-res{background:#0e1219;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.calc-res .rl{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.calc-res .rv{font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--gold);margin-top:4px}
+.calc-res.g .rv{color:var(--green)}
+
+/* ---------- CHECKLIST ---------- */
+.checklist{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px;margin:22px 0}
+.checklist h4{margin:0 0 4px;font-family:var(--font-display);font-size:19px}
+.checklist .ch-sub{font-size:13px;color:var(--text-faint);margin-bottom:16px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px;cursor:pointer;transition:background .15s;user-select:none}
+.check-item:hover{background:rgba(255,255,255,.02)}
+.check-item .box{width:22px;height:22px;flex-shrink:0;border:1.5px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;transition:all .15s;margin-top:1px}
+.check-item.done .box{background:var(--green);border-color:var(--green);color:#0b0e13;font-weight:700}
+.check-item .txt{font-size:14px;color:var(--text-dim)}
+.check-item.done .txt{color:var(--text-faint);text-decoration:line-through}
+.check-verdict{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14px;font-weight:600;text-align:center;background:var(--red-soft);border:1px solid rgba(242,85,90,.3);color:var(--red);transition:all .2s}
+.check-verdict.go{background:var(--green-soft);border-color:rgba(62,207,142,.35);color:var(--green)}
+
+/* ---------- STRATEGY ---------- */
+.strategy{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:26px 0;background:var(--panel)}
+.strategy-head{padding:22px 26px;background:linear-gradient(135deg,var(--panel-2),var(--panel));border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.strategy-head .s-letter{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:24px;font-weight:900;flex-shrink:0}
+.strategy-head h4{margin:0;font-family:var(--font-display);font-size:20px}
+.strategy-head .s-tag{font-size:12px;color:var(--text-faint)}
+.strategy-body{padding:8px 26px 24px}
+.s-block{margin-top:18px}
+.s-block .sb-title{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sb-title.cond{color:var(--blue)}.sb-title.entry{color:var(--gold)}.sb-title.stop{color:var(--red)}.sb-title.tp{color:var(--green)}.sb-title.inv{color:var(--orange)}
+
+/* ---------- ROADMAP ---------- */
+.roadmap{position:relative;margin:26px 0;padding-left:34px}
+.roadmap::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gold),var(--green))}
+.road-step{position:relative;margin-bottom:22px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 22px}
+.road-step::before{content:"";position:absolute;left:-29px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.road-step .rs-phase{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.road-step h5{font-family:var(--font-display);font-size:17px;margin:4px 0 6px}
+.road-step p{font-size:13.5px;margin-bottom:8px}
+.road-step .rs-crit{font-size:12.5px;color:var(--green);background:var(--green-soft);border:1px solid rgba(62,207,142,.25);border-radius:8px;padding:7px 12px;display:inline-block}
+
+/* ---------- COMMANDMENTS ---------- */
+.commandments{counter-reset:cmd;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:24px 0}
+.cmd{counter-increment:cmd;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px 18px 58px;position:relative;font-size:14px;color:var(--text-dim)}
+.cmd::before{content:counter(cmd,decimal-leading-zero);position:absolute;left:18px;top:16px;font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--gold);opacity:.85}
+.cmd b{color:var(--text);display:block;margin-bottom:3px}
+
+/* ---------- FOOTER ---------- */
+footer{margin-top:90px;padding-top:32px;border-top:1px solid var(--line-soft);text-align:center;color:var(--text-faint);font-size:13px}
+footer .f-quote{font-family:var(--font-display);font-style:italic;font-size:19px;color:var(--text-dim);max-width:620px;margin:0 auto 18px;line-height:1.5}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.badge{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.05em}
+.badge.b-blue{color:var(--blue);background:var(--blue-soft)}
+.badge.b-green{color:var(--green);background:var(--green-soft)}
+.badge.b-gold{color:var(--gold);background:var(--gold-soft)}
+.badge.b-red{color:var(--red);background:var(--red-soft)}
+.badge.b-purple{color:var(--purple);background:var(--purple-soft)}
+.badge.b-orange{color:var(--orange);background:var(--orange-soft)}
+
+/* ---------- ACCESSIBILITY ---------- */
+a:focus-visible,button:focus-visible,.check-item:focus-visible,.quiz-opt:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- MOBILE TOP PROGRESS BAR ---------- */
+.mobile-progress{display:none;position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:70}
+.mobile-progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .1s linear}
+@media(max-width:980px){.mobile-progress{display:block}}
+
+/* ---------- SIDEBAR BACKDROP ---------- */
+.backdrop{display:none;position:fixed;inset:0;background:rgba(6,8,12,.6);backdrop-filter:blur(2px);z-index:45;opacity:0;transition:opacity .25s ease}
+@media(max-width:980px){.backdrop.show{display:block;opacity:1}}
+@media(max-width:980px){.sidebar{padding-top:20px}}
+.sidebar-close{display:none;position:absolute;top:20px;right:16px;width:34px;height:34px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--text-dim);align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+@media(max-width:980px){.sidebar-close{display:flex}}
+
+/* ---------- BACK TO TOP ---------- */
+.back-to-top{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--gold);font-size:18px;cursor:pointer;z-index:55;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.back-to-top.show{opacity:1;transform:none;pointer-events:auto}
+.back-to-top:hover{border-color:var(--gold)}
+
+/* ---------- INSTALL PWA BUTTON ---------- */
+.install-btn{position:fixed;left:22px;bottom:calc(22px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#c98a2e);color:#161006;border:none;font-family:var(--font-body);font-weight:700;font-size:13px;padding:12px 18px;border-radius:100px;cursor:pointer;z-index:55;box-shadow:0 8px 24px rgba(232,179,82,.25)}
+.install-btn.show{display:flex}
+.install-toast{position:fixed;left:22px;right:22px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:360px;margin:0 auto;background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--text-dim);z-index:55;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.install-toast.show{display:block}
+@media(max-width:980px){.back-to-top{bottom:22px;right:18px}.install-btn{left:18px}}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin:44px 0 8px;background:linear-gradient(160deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:26px 28px 28px}
+.quiz-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text)}
+.quiz-sub{font-family:var(--font-body);font-size:12.5px;font-weight:500;color:var(--text-faint)}
+.quiz-body{margin-top:16px}
+.quiz-q{margin-bottom:24px;padding-bottom:20px;border-bottom:1px dashed var(--line-soft)}
+.quiz-q:last-child{margin-bottom:6px;border-bottom:none;padding-bottom:0}
+.quiz-q p.q-text{font-weight:600;color:var(--text);margin-bottom:12px;font-size:14.5px}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;color:var(--text-dim);transition:border-color .15s,background .15s,color .15s;background:#0e1219}
+.quiz-opt:hover{border-color:var(--gold);color:var(--text)}
+.quiz-opt.selected{border-color:var(--blue);background:var(--blue-soft);color:var(--text)}
+.quiz-opts.locked .quiz-opt{cursor:default;pointer-events:none}
+.quiz-opts.locked .quiz-opt.correct{border-color:var(--green);background:var(--green-soft);color:var(--text)}
+.quiz-opts.locked .quiz-opt.incorrect{border-color:var(--red);background:var(--red-soft);color:var(--text)}
+.q-explain{margin-top:10px;font-size:13px;color:var(--text-faint);background:rgba(255,255,255,.02);border-radius:8px;padding:10px 12px}
+.quiz-submit-btn{margin-top:6px;background:linear-gradient(135deg,var(--gold),#c98a2e);color:#161006;border:none;font-family:var(--font-body);font-weight:700;font-size:14px;padding:13px 22px;border-radius:10px;cursor:pointer;transition:transform .15s}
+.quiz-submit-btn:hover{transform:translateY(-1px)}
+.quiz-result{margin-top:18px;padding:18px 20px;border-radius:12px;text-align:center;background:var(--panel-2);border:1px solid var(--line)}
+.quiz-result .qr-score{font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--text)}
+.quiz-result .qr-msg{margin-top:4px;font-size:13.5px;color:var(--text-dim)}
+.quiz-result.good{border-color:rgba(62,207,142,.35)}.quiz-result.good .qr-score{color:var(--green)}
+.quiz-result.mid{border-color:rgba(232,179,82,.35)}.quiz-result.mid .qr-score{color:var(--gold)}
+.quiz-result.bad{border-color:rgba(242,85,90,.35)}.quiz-result.bad .qr-score{color:var(--red)}
+.quiz-retry-btn{margin-top:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:var(--font-body);font-weight:600;font-size:13px;padding:9px 18px;border-radius:100px;cursor:pointer}
+.quiz-retry-btn:hover{border-color:var(--gold)}
+
+/* ---------- FINER RESPONSIVE BREAKPOINTS ---------- */
+@media(max-width:640px){
+  .hero{padding:76px 0 32px}
+  .hero-tag{font-size:11px;padding:5px 12px}
+  .hero p.lead{font-size:16px}
+  .module-head p.sub{font-size:14.5px}
+  h3.sub-title{font-size:20px;margin:40px 0 14px}
+  .calc{padding:20px}
+  .checklist{padding:18px}
+  .strategy-head{padding:18px 20px}
+  .strategy-body{padding:6px 20px 20px}
+  .commandments{grid-template-columns:1fr}
+  .quiz{padding:20px 18px 22px;border-radius:14px}
+  .quiz-head{font-size:17px}
+  table{font-size:13px}
+  .card-grid{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  .main{padding:0 14px 90px}
+  .hero h2{font-size:32px}
+  .formula{padding:16px;font-size:12.5px}
+  pre.ascii{padding:14px;font-size:11px}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{transition:none;opacity:1;transform:none}
+  *{scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div class="mobile-progress"><div class="fill" id="mobileProgressFill"></div></div>
+<button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="layout">
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebarClose" aria-label="Fermer le menu">✕</button>
+  <div class="brand">
+    <div class="brand-mark">T→P</div>
+    <h1>Trading Guide<span>Débutant → Pro</span></h1>
+  </div>
+  <nav id="nav">
+    <div class="nav-group"><a class="nav-link" href="#intro"><span class="nav-dot" style="background:var(--text-faint)"></span>Introduction</a></div>
+    <div class="nav-group">
+      <a class="nav-link" href="#module1"><span class="nav-dot" style="background:var(--blue)"></span>1 · Fondations & Marchés</a>
+      <div class="nav-sub">
+        <a href="#s11">Trading vs Investissement</a>
+        <a href="#s12">Types de marchés</a>
+        <a href="#s13">Mécanique des ordres</a>
+        <a href="#s14">Les acteurs du marché</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link" href="#module2"><span class="nav-dot" style="background:var(--green)"></span>2 · Analyse Technique</a>
+      <div class="nav-sub">
+        <a href="#s21">Bougies japonaises</a>
+        <a href="#s22">Structure de marché</a>
+        <a href="#s23">Supports & cassures</a>
+        <a href="#s24">Figures chartistes</a>
+        <a href="#s25">Indicateurs</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link" href="#module3"><span class="nav-dot" style="background:var(--gold)"></span>3 · Fondamental & Macro</a>
+      <div class="nav-sub">
+        <a href="#s31">Taux & banques centrales</a>
+        <a href="#s32">Calendrier économique</a>
+        <a href="#s33">Sentiment & corrélations</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link" href="#module4"><span class="nav-dot" style="background:var(--orange)"></span>4 · Psychologie</a>
+      <div class="nav-sub">
+        <a href="#s41">Les 4 démons</a>
+        <a href="#s42">Biais cognitifs</a>
+        <a href="#s43">Routine du pro</a>
+        <a href="#s44">Journal de trading</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link" href="#module5"><span class="nav-dot" style="background:var(--red)"></span>5 · Risk Management</a>
+      <div class="nav-sub">
+        <a href="#s51">Règle du 1 %</a>
+        <a href="#s52">Risk/Reward Ratio</a>
+        <a href="#s53">Drawdown & survie</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link" href="#module6"><span class="nav-dot" style="background:var(--purple)"></span>6 · Stratégies Pro</a>
+      <div class="nav-sub">
+        <a href="#s61">A · Day Trading Breakout</a>
+        <a href="#s62">B · Swing Trend Following</a>
+        <a href="#s63">C · Scalping SMC</a>
+        <a href="#s64">Trading Plan & Checklist</a>
+        <a href="#s65">Feuille de route 12 mois</a>
+      </div>
+    </div>
+    <div class="nav-group"><a class="nav-link" href="#conclusion"><span class="nav-dot" style="background:var(--gold)"></span>Les 10 Commandements</a></div>
+  </nav>
+  <div class="sidebar-progress">
+    <div class="label"><span>Lecture</span><span id="progressPct">0 %</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+<!-- HERO -->
+<section id="intro" class="hero">
+  <div class="hero-tag">◆ Formation complète · 6 modules progressifs</div>
+  <h2>Du Débutant<br>à <em>Pro</em>.</h2>
+  <p class="lead">Marchés, analyse technique, macroéconomie, psychologie, risk management et stratégies clés en main — un métier de <strong style="color:var(--text)">gestion du risque</strong>, pas une promesse de richesse.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="num">6</div><div class="lbl">Modules progressifs</div></div>
+    <div class="hstat"><div class="num">1 %</div><div class="lbl">Risque max par trade</div></div>
+    <div class="hstat"><div class="num">≥ 1:2</div><div class="lbl">Risk/Reward minimum</div></div>
+    <div class="hstat"><div class="num">12 mois</div><div class="lbl">Feuille de route réaliste</div></div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wtitle">⚠ Avertissement fondamental — à lire avant tout</div>
+    <p>Le trading comporte un risque élevé de perte en capital. Entre <strong>70 % et 90 % des traders particuliers perdent de l'argent</strong> (chiffres publiés par les brokers CFD européens eux-mêmes, obligation réglementaire ESMA). Ce cours n'est pas une promesse de richesse : c'est une formation à un <strong>métier de gestion du risque</strong>. Ne tradez jamais avec de l'argent dont vous avez besoin pour vivre. Ce document est éducatif et ne constitue pas un conseil en investissement.</p>
+  </div>
+</section>
+
+<!-- ============ MODULE 1 ============ -->
+<section id="module1" class="module m1">
+  <div class="module-head reveal">
+    <div class="module-eyebrow">Module 1 · Débutant</div>
+    <h2>Les Fondations du Trading &amp; les Marchés</h2>
+    <p class="sub">Comprendre ce qu'est réellement le trading, comment fonctionnent les marchés, la mécanique des ordres et qui se trouve en face de vous.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s11"><span class="idx">1.1</span> Trading vs Investissement : la différence exacte</h3>
+  <p class="reveal">Beaucoup confondent les deux. Ce sont <strong>deux métiers différents</strong>, avec des horizons, des outils et des psychologies opposés.</p>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Critère</th><th>Investissement</th><th>Trading</th></tr>
+    <tr><td><strong>Horizon</strong></td><td>Années / décennies</td><td>Minutes à semaines</td></tr>
+    <tr><td><strong>Objectif</strong></td><td>Croissance de la valeur intrinsèque</td><td>Capturer des fluctuations de prix</td></tr>
+    <tr><td><strong>Analyse dominante</strong></td><td>Fondamentale (bilans, cash-flow)</td><td>Technique + flux (prix, volume)</td></tr>
+    <tr><td><strong>Fréquence de décision</strong></td><td>Rare</td><td>Quotidienne / hebdomadaire</td></tr>
+    <tr><td><strong>Ce qu'on achète</strong></td><td>Une entreprise, un actif productif</td><td>Une <strong>probabilité</strong> de mouvement</td></tr>
+    <tr><td><strong>Effet de levier</strong></td><td>Rare, faible</td><td>Fréquent (et dangereux)</td></tr>
+    <tr><td><strong>Source de revenu</strong></td><td>Dividendes + appréciation</td><td>Différence achat/vente uniquement</td></tr>
+    <tr><td><strong>Ennemi principal</strong></td><td>L'impatience</td><td>L'indiscipline</td></tr>
+  </table></div>
+  <p class="reveal"><strong>Définition exacte du trading :</strong> acheter et vendre des instruments financiers sur des horizons courts à moyens, dans le but de profiter des fluctuations de prix, en exploitant un <strong>avantage statistique (edge)</strong> répété sur un grand nombre d'opérations.</p>
+  <div class="callout key reveal">
+    <div class="ctitle">💡 Point clé n°1 du cours entier</div>
+    <p>Un trader ne prédit pas l'avenir. Il exécute un processus qui a une <strong>espérance mathématique positive</strong> sur des centaines de trades. Chaque trade individuel est quasi aléatoire ; c'est la <strong>série</strong> qui est profitable. Si vous retenez une seule phrase de ce guide, que ce soit celle-ci.</p>
+  </div>
+
+  <h4 class="reveal">Les styles de trading (du plus rapide au plus lent)</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Style</th><th>Durée de position</th><th>Timeframes</th><th>Temps d'écran</th><th>Difficulté</th></tr>
+    <tr><td><strong>Scalping</strong></td><td>Secondes → minutes</td><td>M1, M5</td><td>Très élevé</td><td><span class="stars">★★★★★</span></td></tr>
+    <tr><td><strong>Day Trading</strong></td><td>Minutes → heures (clôturé le jour même)</td><td>M5, M15, H1</td><td>Élevé</td><td><span class="stars">★★★★</span></td></tr>
+    <tr><td><strong>Swing Trading</strong></td><td>Jours → semaines</td><td>H4, Daily</td><td>Modéré (1h/jour)</td><td><span class="stars">★★★</span></td></tr>
+    <tr><td><strong>Position Trading</strong></td><td>Semaines → mois</td><td>Daily, Weekly</td><td>Faible</td><td><span class="stars">★★</span></td></tr>
+  </table></div>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Mise en garde</div>
+    <p>Les débutants sont attirés par le scalping (« gains rapides ») alors que c'est le style le PLUS difficile : coûts de transaction proportionnellement énormes, décisions en quelques secondes, stress maximal. <strong>Commencez par le swing trading</strong> : moins de bruit, plus de temps pour réfléchir, coûts réduits.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s12"><span class="idx">1.2</span> Types de marchés : Spot, Futures, CFD, Forex, Crypto</h3>
+  <div class="card-grid reveal">
+    <div class="card"><div class="c-icon" style="background:var(--blue-soft)">🏦</div><h5>Spot (au comptant)</h5><p>Vous achetez l'actif lui-même, livré immédiatement. Pas d'expiration, risque limité à la mise (sans levier). Mais capital important requis, et vente à découvert difficile.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--green-soft)">📜</div><h5>Futures (à terme)</h5><p>Engagement standardisé d'acheter/vendre à prix fixé, à une date future. Bourses régulées (CME, Eurex), marge, échéances à « roller », volume réel visible, chambre de compensation.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--red-soft)">⚡</div><h5>CFD</h5><p>Contrat avec votre broker sur la différence de prix — vous ne possédez jamais l'actif. Contrepartie souvent le broker lui-même (B-book) : 70-85 % de clients perdants affichés. Interdits aux particuliers aux USA.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--gold-soft)">💱</div><h5>Forex</h5><p>Marché des devises, le plus grand du monde (~7 500 Mds $/jour), décentralisé (OTC), 24h/24 en semaine. Chevauchement Londres/New York (13h-17h GMT) = liquidité et volatilité maximales.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--purple-soft)">₿</div><h5>Crypto</h5><p>Ouvert 24/7 (épuisant), volatilité extrême, dérivés perpétuels avec funding rate, risque de plateforme réel. « Not your keys, not your coins. » Manipulation fréquente sur petites caps.</p></div>
+  </div>
+
+  <h4 class="reveal">Vocabulaire Forex indispensable</h4>
+  <ul class="clean reveal">
+    <li><strong>Paire de devises :</strong> EUR/USD à 1,0850 → 1 € = 1,0850 $ (base / cotation).</li>
+    <li><strong>Pip :</strong> plus petite variation standard : 4e décimale (0,0001), 2e pour les paires en JPY.</li>
+    <li><strong>Lot :</strong> 1 lot standard = 100 000 unités · mini = 10 000 · micro = 1 000.</li>
+    <li><strong>Valeur du pip :</strong> 1 lot standard sur EUR/USD → 1 pip = 10 $ · 1 micro lot → 0,10 $.</li>
+    <li><strong>Sessions :</strong> Sydney → Tokyo → Londres (8h-17h GMT) → New York (13h-22h GMT).</li>
+  </ul>
+
+  <h4 class="reveal">Tableau comparatif de synthèse</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Critère</th><th>Spot Actions</th><th>Futures</th><th>CFD</th><th>Forex Spot</th><th>Crypto</th></tr>
+    <tr><td><strong>Propriété de l'actif</strong></td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗ (marge)</td><td class="ok">✓ (spot)</td></tr>
+    <tr><td><strong>Levier typique</strong></td><td>1x-2x</td><td>10x-20x</td><td>5x-30x</td><td>30x (EU retail)</td><td class="warn">1x-100x ⚠</td></tr>
+    <tr><td><strong>Horaires</strong></td><td>Séances boursières</td><td>Quasi 24h/5j</td><td>Selon sous-jacent</td><td>24h/5j</td><td>24h/7j</td></tr>
+    <tr><td><strong>Volume réel visible</strong></td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="warn">Partiel</td></tr>
+    <tr><td><strong>Régulation</strong></td><td>Forte</td><td>Forte</td><td>Variable</td><td>Variable</td><td>Faible/moyenne</td></tr>
+    <tr><td><strong>Coûts</strong></td><td>Commission</td><td>Commission faible</td><td>Spread + swap</td><td>Spread (+ swap)</td><td>Frais + funding</td></tr>
+    <tr><td><strong>Adapté au débutant</strong></td><td class="ok">✓✓</td><td class="warn">⚠ (Micro : oui)</td><td class="warn">⚠</td><td class="warn">⚠</td><td class="warn">⚠</td></tr>
+  </table></div>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Le levier expliqué une bonne fois pour toutes</div>
+    <p>Un levier 10x : avec 1 000 $ de marge, vous contrôlez 10 000 $. +1 % du prix = +10 % sur votre capital… et −1 % = −10 %. <strong>Le levier n'augmente pas votre edge, il accélère seulement le résultat — dans les deux sens.</strong> La quasi-totalité des comptes cramés le sont à cause d'un levier excessif combiné à l'absence de stop-loss.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s13"><span class="idx">1.3</span> La mécanique des ordres</h3>
+  <h4 class="reveal">Le carnet d'ordres (Order Book)</h4>
+  <p class="reveal">Le prix ne « bouge » pas par magie : il résulte de la confrontation permanente entre acheteurs et vendeurs dans le <strong>carnet d'ordres</strong>.</p>
+  <pre class="ascii reveal">        CARNET D'ORDRES — Exemple BTC/USDT
+  ─────────────────────────────────────────────
+   <span class="rd">VENDEURS (Asks)</span>          │  Quantité
+   <span class="rd">64 120 $</span>                 │   1,2 BTC
+   <span class="rd">64 110 $</span>                 │   0,8 BTC
+   <span class="rd">64 105 $  ← Best Ask</span>     │   2,5 BTC
+  ─────────────────────────────────────────────
+        <span class="hl">SPREAD = 64 105 − 64 100 = 5 $</span>
+  ─────────────────────────────────────────────
+   <span class="grn">64 100 $  ← Best Bid</span>     │   1,9 BTC
+   <span class="grn">64 095 $</span>                 │   3,1 BTC
+   <span class="grn">64 090 $</span>                 │   0,7 BTC
+   <span class="grn">ACHETEURS (Bids)</span>         │  Quantité</pre>
+  <ul class="clean reveal">
+    <li><strong>Bid :</strong> meilleur prix auquel quelqu'un est prêt à ACHETER (c'est là que VOUS vendez au marché).</li>
+    <li><strong>Ask :</strong> meilleur prix auquel quelqu'un est prêt à VENDRE (c'est là que VOUS achetez au marché).</li>
+    <li><strong>Spread :</strong> écart Bid-Ask = coût implicite payé à chaque aller-retour. Plus l'actif est liquide, plus il est fin.</li>
+  </ul>
+
+  <h4 class="reveal">Les types d'ordres</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Ordre</th><th>Définition</th><th>Avantage</th><th>Inconvénient</th><th>Usage typique</th></tr>
+    <tr><td><strong>Market</strong></td><td>Exécution immédiate au meilleur prix</td><td>Rapidité garantie</td><td>Prix NON garanti (slippage)</td><td>Entrée/sortie urgente</td></tr>
+    <tr><td><strong>Limit</strong></td><td>Exécution à votre prix ou mieux</td><td>Prix garanti</td><td>Exécution NON garantie</td><td>Entrer sur repli, sortir en profit</td></tr>
+    <tr><td><strong>Stop (Market)</strong></td><td>Devient market au niveau déclencheur</td><td>Automatise cassure / protection</td><td>Slippage possible</td><td>Stop-loss, entrée breakout</td></tr>
+    <tr><td><strong>Stop Limit</strong></td><td>Devient limit au déclenchement</td><td>Contrôle du prix</td><td>Peut ne PAS être exécuté → danger en SL</td><td>Entrées breakout précises</td></tr>
+    <tr><td><strong>Stop-Loss (SL)</strong></td><td>Clôture une position perdante</td><td class="ok">Survie du compte</td><td>Peut être « chassé »</td><td class="warn">OBLIGATOIRE sur chaque trade</td></tr>
+    <tr><td><strong>Take-Profit (TP)</strong></td><td>Clôture en profit à l'objectif</td><td>Discipline, pas d'écran requis</td><td>Peut laisser filer un gros mouvement</td><td>Sortie planifiée</td></tr>
+  </table></div>
+
+  <h4 class="reveal">Slippage : la friction invisible</h4>
+  <p class="reveal"><strong>Définition :</strong> différence entre le prix demandé et le prix réellement exécuté. Causes : faible liquidité, forte volatilité (annonces éco), gap d'ouverture. <strong>Exemple :</strong> stop-loss vendeur à 1,0850 sur EUR/USD, une annonce NFP fait chuter le prix de 1,0855 à 1,0820 → stop exécuté à ~1,0822, soit <strong style="color:var(--red)">28 pips de perte supplémentaire</strong>. C'est pour cela qu'on ne garde pas de position pendant les annonces majeures.</p>
+  <div class="callout tip reveal">
+    <div class="ctitle">💡 Règle pratique</div>
+    <p>Entrées en ordre <strong>limit</strong> quand c'est possible (vous choisissez votre prix), stop-loss en <strong>stop market</strong> toujours (l'exécution prime sur le prix quand il s'agit de survie).</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s14"><span class="idx">1.4</span> Les acteurs du marché : qui est en face de vous ?</h3>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Acteur</th><th>Rôle</th><th>Poids</th><th>À comprendre</th></tr>
+    <tr><td><strong>Banques & Institutionnels</strong></td><td>Flux clients, gestion d'actifs, tenue de marché</td><td>~80-90 % du volume</td><td>Ils déplacent les prix ; leurs ordres énormes s'exécutent en plusieurs fois → zones d'accumulation</td></tr>
+    <tr><td><strong>Hedge Funds / Prop Firms</strong></td><td>Spéculation sophistiquée, arbitrage, HFT</td><td>Important</td><td>Algorithmes, vitesse, données que vous n'avez pas</td></tr>
+    <tr><td><strong>Market Makers</strong></td><td>Cotent en permanence Bid et Ask</td><td>Structurel</td><td>Gagnent le spread. N'ont pas besoin que vous perdiez (sauf B-book des brokers CFD)</td></tr>
+    <tr><td><strong>Retail Traders (vous)</strong></td><td>Spéculation individuelle</td><td>~5-10 % du volume</td><td>Seul edge possible : <strong>discipline, patience, gestion du risque, sélectivité</strong></td></tr>
+  </table></div>
+  <p class="reveal"><strong>La vérité qu'aucun vendeur de rêve ne vous dira :</strong> vous ne battrez jamais les institutionnels sur la vitesse, l'information ou la puissance de calcul. Votre avantage de particulier est ailleurs :</p>
+  <ol class="steps reveal">
+    <li><strong>Vous n'êtes pas obligé de trader.</strong> Un fonds doit déployer son capital ; vous pouvez attendre le setup parfait pendant 3 jours.</li>
+    <li><strong>Vous êtes petit.</strong> Vous entrez et sortez instantanément sans faire bouger le prix.</li>
+    <li><strong>Vous pouvez être ultra-sélectif.</strong> 2-3 trades de qualité par semaine suffisent.</li>
+  </ol>
+
+  <div class="recap reveal">
+    <div class="rtitle">📌 À retenir du Module 1</div>
+    <ul>
+      <li>Le trading est un métier de <strong>probabilités et de répétition</strong>, pas de prédiction.</li>
+      <li>Le levier est un accélérateur de résultat, pas un avantage.</li>
+      <li>Spread + slippage + commissions = un « impôt » permanent : chaque trade part légèrement perdant.</li>
+      <li>Votre edge de particulier : patience, sélectivité, discipline — pas la vitesse ni l'information.</li>
+    </ul>
+  </div>
+
+  <div class="quiz reveal" id="quiz1"></div>
+</section>
+<!-- ============ MODULE 2 ============ -->
+<section id="module2" class="module m2">
+  <div class="module-head reveal">
+    <div class="module-eyebrow">Module 2 · Intermédiaire</div>
+    <h2>Analyse Technique &amp; Lecture de Prix</h2>
+    <p class="sub">Bougies, structure de marché, niveaux clés, figures chartistes et indicateurs — dans le bon ordre de priorité.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s21"><span class="idx">2.1</span> Anatomie des bougies japonaises</h3>
+  <p class="reveal">Une <strong>bougie japonaise</strong> résume l'action des prix sur une unité de temps (M5 = 5 min, H1 = 1 heure, D1 = 1 jour…). Les 4 informations : Open, High, Low, Close — le sigle <strong>OHLC</strong>.</p>
+  <div class="candle-demo reveal">
+    <div class="candle-fig">
+      <svg width="70" height="150" viewBox="0 0 70 150"><line x1="35" y1="8" x2="35" y2="42" stroke="#3ecf8e" stroke-width="2.5"/><rect x="20" y="42" width="30" height="66" rx="3" fill="#3ecf8e"/><line x1="35" y1="108" x2="35" y2="142" stroke="#3ecf8e" stroke-width="2.5"/></svg>
+      <div class="cl"><b>Bougie haussière</b>Clôture &gt; ouverture. Les acheteurs dominent.</div>
+    </div>
+    <div class="candle-fig">
+      <svg width="70" height="150" viewBox="0 0 70 150"><line x1="35" y1="8" x2="35" y2="42" stroke="#f2555a" stroke-width="2.5"/><rect x="20" y="42" width="30" height="66" rx="3" fill="#f2555a"/><line x1="35" y1="108" x2="35" y2="142" stroke="#f2555a" stroke-width="2.5"/></svg>
+      <div class="cl"><b>Bougie baissière</b>Clôture &lt; ouverture. Les vendeurs dominent.</div>
+    </div>
+    <div class="candle-fig">
+      <svg width="70" height="150" viewBox="0 0 70 150"><line x1="35" y1="8" x2="35" y2="30" stroke="#e8b352" stroke-width="2.5"/><rect x="20" y="30" width="30" height="18" rx="3" fill="#e8b352"/><line x1="35" y1="48" x2="35" y2="142" stroke="#e8b352" stroke-width="2.5"/></svg>
+      <div class="cl"><b>Marteau / Pin bar</b>Longue mèche basse : rejet du niveau bas, rachat total.</div>
+    </div>
+    <div class="candle-fig">
+      <svg width="70" height="150" viewBox="0 0 70 150"><line x1="35" y1="8" x2="35" y2="68" stroke="#9aa4b8" stroke-width="2.5"/><rect x="20" y="68" width="30" height="12" rx="3" fill="#9aa4b8"/><line x1="35" y1="80" x2="35" y2="142" stroke="#9aa4b8" stroke-width="2.5"/></svg>
+      <div class="cl"><b>Doji / Toupie</b>Indécision, bataille équilibrée → souvent avant retournement ou pause.</div>
+    </div>
+  </div>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Anatomie</th><th>Interprétation psychologique</th></tr>
+    <tr><td><strong>Grand corps, petites mèches</strong></td><td>Conviction directionnelle forte : un camp domine sans opposition</td></tr>
+    <tr><td><strong>Petit corps, grandes mèches des deux côtés</strong></td><td>Indécision (Doji, toupie) → souvent avant retournement ou pause</td></tr>
+    <tr><td><strong>Longue mèche basse, clôture en haut</strong></td><td>Marteau / Pin bar haussière : les acheteurs ont TOUT racheté → <strong>rejet</strong> du bas</td></tr>
+    <tr><td><strong>Longue mèche haute, clôture en bas</strong></td><td>Étoile filante / Pin bar baissière : les vendeurs reprennent le contrôle → rejet du haut</td></tr>
+    <tr><td><strong>Bougie englobante (Engulfing)</strong></td><td>Le corps englobe entièrement la précédente → transfert de contrôle brutal</td></tr>
+  </table></div>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Mise en garde cruciale</div>
+    <p>Une bougie n'a de valeur <strong>qu'en fonction de son emplacement</strong>. Un marteau au milieu de nulle part = bruit. Un marteau sur un support majeur en Daily testé 3 fois = signal exploitable. <strong>Le contexte prime toujours sur le pattern</strong> — c'est l'erreur n°1 des débutants.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s22"><span class="idx">2.2</span> Structure de marché : le squelette de tout graphique</h3>
+  <p class="reveal">Avant tout indicateur, apprenez à lire la <strong>structure</strong> — la séquence des sommets (highs) et creux (lows) :</p>
+  <pre class="ascii reveal"><span class="grn">TENDANCE HAUSSIÈRE</span>                      <span class="rd">TENDANCE BAISSIÈRE</span>
+                    HH                  LH
+              HH   /  \                /  \    LH
+             /  \ /    \              /    \  /  \
+            /    HL     ...       ──LL      \/    \
+      HH   /                                LL     \
+     /  \ /                                         LL...
+    /    HL
+   /
+  HL
+<span class="hl">HH = Higher High · HL = Higher Low · LH = Lower High · LL = Lower Low</span></pre>
+  <ol class="steps reveal">
+    <li><strong>Tendance haussière :</strong> séquence HH + HL → on cherche des ACHATS sur les replis (HL).</li>
+    <li><strong>Tendance baissière :</strong> séquence LL + LH → on cherche des VENTES sur les rebonds (LH).</li>
+    <li><strong>Range (consolidation) :</strong> ~60-70 % du temps → on trade les bornes ou on attend la sortie.</li>
+  </ol>
+  <p class="reveal"><strong>Break of Structure (BOS) :</strong> quand un HL est cassé à la baisse en tendance haussière (ou un LH cassé à la hausse), la structure est invalidée → premier signal d'un possible retournement. Retournement <strong>confirmé</strong> seulement après formation d'une nouvelle séquence opposée.</p>
+  <div class="callout key reveal">
+    <div class="ctitle">💡 Règle du multi-timeframe (indispensable)</div>
+    <p>Analysez toujours 3 échelles : <strong>timeframe supérieur</strong> (contexte / direction, ex. Daily) → <strong>intermédiaire</strong> (zone d'intérêt, ex. H4) → <strong>exécution</strong> (timing, ex. H1/M15). On trade <strong>dans le sens du timeframe supérieur</strong>, sur un signal du timeframe inférieur.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s23"><span class="idx">2.3</span> Supports, Résistances, Trendlines &amp; Breakouts</h3>
+  <p class="reveal"><strong>Support :</strong> zone où la demande a historiquement dépassé l'offre → le prix rebondit. <strong>Résistance :</strong> zone où l'offre dépasse la demande → le prix cale.</p>
+  <ul class="clean reveal">
+    <li>Ce sont des <strong>ZONES</strong>, pas des lignes au pip près.</li>
+    <li>Plus le niveau est visible sur un timeframe élevé (Daily &gt; H1), plus il est fiable.</li>
+    <li>Un niveau testé 2-3 fois est solide ; testé 5-6 fois, il s'affaiblit (la liquidité s'y épuise).</li>
+    <li><strong>Polarité :</strong> une résistance cassée devient support (et inversement) — le retest de ce niveau est l'une des entrées les plus propres.</li>
+    <li>Les niveaux psychologiques ronds (1,1000 EUR/USD, 100 000 $ BTC) attirent les ordres.</li>
+    <li><strong>Trendlines :</strong> subjectives (corps ou mèches ?). Guide visuel, jamais un signal isolé. Les S/R horizontaux sont plus objectifs.</li>
+  </ul>
+  <h4 class="reveal">Breakout et Rejection : les deux scénarios sur chaque niveau</h4>
+  <pre class="ascii reveal">   <span class="grn">VRAIE CASSURE + RETEST</span>              <span class="rd">FAUSSE CASSURE (FAKEOUT)</span>
+                    ___
+              _____/   <span class="grn">entrée</span>                mèche au-dessus,
+   ══════════╪═══╗ ↑ <span class="grn">au retest</span>        ═══════╪══╗════════════
+       ______/    ║___                  _____/  ║<span class="rd">↓ retour immédiat</span>
+      /        <span class="hl">retest tient</span>            /        ║  dans le range
+                                                 <span class="rd">→ signal inverse !</span></pre>
+  <p class="reveal"><strong>Scénario A — Rejection :</strong> le prix touche la zone, imprime un signal de rejet (pin bar, englobante) → trade dans le sens du rebond, stop derrière la mèche. <strong>Scénario B — Breakout :</strong> vraie cassure = clôture nette + volume + retest qui tient → entrée sur le retest. La fausse cassure (fakeout) capture les stops puis revient dans le range — <strong>extrêmement fréquent</strong>, c'est même une stratégie en soi (Module 6.3).</p>
+  <div class="callout tip reveal">
+    <div class="ctitle">💡 Statistique à connaître</div>
+    <p>La majorité des breakouts en plein range échouent. Ceux qui réussissent : après une <strong>compression</strong> de volatilité, dans le <strong>sens de la tendance de fond</strong>, avec <strong>volume</strong>. Règle pro : <em>ne jamais acheter la cassure elle-même, attendre le retest</em> — on rate quelques trains, on évite beaucoup de pièges.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s24"><span class="idx">2.4</span> Figures chartistes et leur fiabilité réelle</h3>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Honnêteté intellectuelle d'abord</div>
+    <p>Les « taux de réussite » circulant sur internet (souvent issus des travaux de Bulkowski sur actions US) sont des <strong>moyennes historiques, dépendantes du contexte, non garanties</strong>. Retenez la hiérarchie relative, pas les pourcentages absolus. Aucune figure ne dispense d'un stop-loss.</p>
+  </div>
+  <h4 class="reveal">Figures de continuation (pause dans la tendance)</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Figure</th><th>Description</th><th>Fiabilité relative</th><th>Signal</th></tr>
+    <tr><td><strong>Drapeau (Flag)</strong></td><td>Forte impulsion + petite consolidation inclinée contre-tendance</td><td><span class="stars">★★★★</span> (une des meilleures)</td><td>Cassure dans le sens de l'impulsion</td></tr>
+    <tr><td><strong>Fanion (Pennant)</strong></td><td>Impulsion + petit triangle symétrique</td><td><span class="stars">★★★</span></td><td>Idem</td></tr>
+    <tr><td><strong>Triangle ascendant</strong></td><td>Résistance plate + creux montants</td><td><span class="stars">★★★</span> (haussier)</td><td>Cassure de la résistance</td></tr>
+    <tr><td><strong>Rectangle (Range)</strong></td><td>Consolidation horizontale</td><td><span class="stars">★★★</span></td><td>Cassure + retest</td></tr>
+  </table></div>
+  <h4 class="reveal">Figures de retournement</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Figure</th><th>Description</th><th>Fiabilité relative</th><th>Signal</th></tr>
+    <tr><td><strong>Épaule-Tête-Épaule (ETE)</strong></td><td>3 sommets, le central plus haut, ligne de cou</td><td><span class="stars">★★★★</span> (le plus étudié)</td><td>Cassure de la ligne de cou + retest</td></tr>
+    <tr><td><strong>Double Top / Bottom</strong></td><td>2 sommets/creux au même niveau</td><td><span class="stars">★★★</span></td><td>Cassure du creux/sommet intermédiaire</td></tr>
+    <tr><td><strong>Biseau (Wedge)</strong></td><td>Compression inclinée dans le sens de la tendance épuisée</td><td><span class="stars">★★★</span></td><td>Cassure contre le biseau</td></tr>
+    <tr><td><strong>Triple Top / Bottom</strong></td><td>3 tests du même niveau</td><td><span class="stars">★★★</span></td><td>Rare mais significatif</td></tr>
+  </table></div>
+  <ol class="steps reveal">
+    <li>Une figure de retournement <strong>n'a de sens qu'après une tendance</strong> à retourner (un ETE en plein range = rien).</li>
+    <li>Validée <strong>uniquement à la cassure clôturée</strong> de sa ligne de déclenchement — pas avant.</li>
+    <li><strong>Objectif théorique :</strong> hauteur de la figure reportée depuis la cassure (zone, pas cible exacte).</li>
+    <li>Plus le timeframe est élevé, plus la figure est significative.</li>
+  </ol>
+
+  <h3 class="sub-title reveal" id="s25"><span class="idx">2.5</span> Les indicateurs : servants, jamais maîtres</h3>
+  <p class="reveal"><strong>Principe absolu :</strong> les indicateurs sont des <strong>transformations mathématiques du prix passé</strong>. Ils ne prédisent rien ; ils synthétisent. Un graphique pro contient <strong>2-3 outils maximum</strong>. Si votre écran ressemble à un sapin de Noël, vous ne tradez plus le prix, vous tradez vos indicateurs.</p>
+  <div class="card-grid reveal">
+    <div class="card"><div class="c-icon" style="background:var(--blue-soft)">〜</div><h5>Moyennes Mobiles (SMA/EMA)</h5><p>Filtre de tendance : prix &gt; EMA 200 → biais acheteur uniquement (le filtre le plus simple et robuste). EMA 20/50 = zones de repli dynamiques. Croisements (Golden Cross 50/200) : lents, bons pour le contexte, médiocres pour le timing. Réglages : 20, 50, 100, 200.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--green-soft)">📈</div><h5>RSI (14)</h5><p>Oscillateur 0-100. ⚠ En tendance forte, il peut rester suracheté des semaines : suracheté ≠ vendre. Usages pro : divergences (essoufflement = alerte, pas signal), bornes 30/70 en range uniquement, confluence avec S/R + pin bar.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--gold-soft)">⚖</div><h5>VWAP</h5><p>Prix moyen de séance pondéré par les volumes — repère des institutionnels intraday. Prix &gt; VWAP = biais haussier de séance ; retour sur le VWAP en tendance = zone de rechargement ; écart extrême = prudence. Se réinitialise chaque jour.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--purple-soft)">▤</div><h5>Volume Profile</h5><p>Volume échangé à chaque niveau de prix. POC = niveau au plus fort volume (aimant). HVN = le prix ralentit ; LVN = le prix traverse vite (« vide de liquidité »). Identifie les vraies zones S/R fondées sur l'activité réelle.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--orange-soft)">φ</div><h5>Fibonacci</h5><p>Retracements 38,2 / 50 / 61,8 % sur une impulsion. Fonctionne surtout par prophétie autoréalisatrice. Utilisez la zone 50-61,8 % (« Golden Pocket ») comme zone de guet en confluence avec un S/R — jamais seule.</p></div>
+  </div>
+  <div class="callout key reveal">
+    <div class="ctitle">✦ La règle d'or : la CONFLUENCE</div>
+    <p>Un trade de qualité professionnelle aligne <strong>au moins 3 éléments indépendants</strong>. Exemple : ① tendance Daily haussière (HH/HL, prix &gt; EMA 200) + ② repli sur ancienne résistance devenue support coïncidant avec le Golden Pocket + ③ pin bar de rejet en H4 avec pic de volume → entrée au-dessus de la pin bar, stop sous la mèche, objectif sur le dernier sommet. <strong>Ça, c'est un trade. Le reste est du bruit.</strong></p>
+  </div>
+
+  <div class="recap reveal">
+    <div class="rtitle">📌 À retenir du Module 2</div>
+    <ul>
+      <li>Structure d'abord (HH/HL/LL/LH), niveaux ensuite, signaux enfin, indicateurs en dernier.</li>
+      <li>L'emplacement prime sur le pattern. Le timeframe supérieur prime sur l'inférieur.</li>
+      <li>Ne jamais acheter une cassure sans clôture + retest (ou setup spécifique de fakeout).</li>
+      <li>2-3 indicateurs max. La confluence de 3 éléments indépendants fait le trade.</li>
+    </ul>
+  </div>
+
+  <div class="quiz reveal" id="quiz2"></div>
+</section>
+
+<!-- ============ MODULE 3 ============ -->
+<section id="module3" class="module m3">
+  <div class="module-head reveal">
+    <div class="module-eyebrow">Module 3 · Intermédiaire / Avancé</div>
+    <h2>Analyse Fondamentale &amp; Macroéconomie</h2>
+    <p class="sub">Taux d'intérêt, inflation, banques centrales, calendrier économique et corrélations : la gravité des marchés.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s31"><span class="idx">3.1</span> Taux d'intérêt, inflation et banques centrales</h3>
+  <p class="reveal">Le <strong>taux directeur</strong> est le prix de l'argent fixé par la banque centrale (FED pour les USA, BCE pour la zone euro). Il se propage à tous les actifs :</p>
+  <pre class="ascii reveal">   <span class="rd">TAUX EN HAUSSE (politique restrictive / hawkish)</span>
+   ├── Devise : <span class="grn">↑</span> (rendements attractifs → capitaux entrants)
+   ├── Actions : <span class="rd">↓</span> pression (crédit plus cher, valorisations compressées)
+   ├── Obligations existantes : prix <span class="rd">↓</span> (les nouvelles rapportent plus)
+   ├── Or : <span class="rd">↓</span> pression (actif sans rendement, coût d'opportunité ↑)
+   └── Crypto : <span class="rd">↓</span> pression (actif risqué, liquidité aspirée)
+
+   <span class="grn">TAUX EN BAISSE (politique accommodante / dovish) → effets inversés</span></pre>
+  <ul class="clean reveal">
+    <li><strong>Hawkish (faucon) :</strong> ton favorable à des taux hauts → généralement positif pour la devise.</li>
+    <li><strong>Dovish (colombe) :</strong> ton favorable à des taux bas → généralement négatif pour la devise.</li>
+    <li><strong>CPI :</strong> indice des prix à la consommation = mesure principale de l'inflation. C'est LA donnée qui pilote les anticipations de taux.</li>
+  </ul>
+  <h4 class="reveal">La subtilité qui piège tous les débutants : anticipation vs réalité</h4>
+  <p class="reveal"><strong>Le marché ne réagit pas à la nouvelle, mais à l'écart entre la nouvelle et le consensus anticipé.</strong></p>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Donnée publiée</th><th>Consensus</th><th>Réaction typique</th></tr>
+    <tr><td>CPI à 3,0 %</td><td>3,0 % attendu</td><td>Faible — c'était « pricé »</td></tr>
+    <tr><td>CPI à 3,4 %</td><td>3,0 % attendu</td><td class="ko">Violente : USD ↑, indices ↓</td></tr>
+    <tr><td>CPI à 2,7 %</td><td>3,0 % attendu</td><td class="ok">Violente inverse : USD ↓, indices ↑, or ↑</td></tr>
+  </table></div>
+  <p class="reveal">C'est pour cela qu'un marché peut monter sur une « mauvaise » nouvelle (moins mauvaise que prévu) — le fameux <em>« buy the rumor, sell the news »</em>.</p>
+
+  <h3 class="sub-title reveal" id="s32"><span class="idx">3.2</span> Le calendrier économique : trader ou éviter ?</h3>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Annonce</th><th>Fréquence</th><th>Heure typique (GMT)</th><th>Impact</th></tr>
+    <tr><td><strong>NFP</strong> (emploi US)</td><td>1er vendredi du mois</td><td>12h30/13h30</td><td>🔴🔴🔴</td></tr>
+    <tr><td><strong>CPI US</strong> (inflation)</td><td>Mensuel</td><td>12h30/13h30</td><td>🔴🔴🔴</td></tr>
+    <tr><td><strong>FOMC</strong> (taux FED + conférence)</td><td>8×/an</td><td>18h/19h + conf.</td><td>🔴🔴🔴</td></tr>
+    <tr><td><strong>Décision BCE</strong></td><td>8×/an</td><td>12h15/13h15 + conf.</td><td>🔴🔴</td></tr>
+    <tr><td><strong>PIB, ventes au détail, PMI</strong></td><td>Mensuel/trimestriel</td><td>Variable</td><td>🔴🔴</td></tr>
+    <tr><td>Discours de banquiers centraux</td><td>Fréquent</td><td>Variable</td><td>🔴 à 🔴🔴</td></tr>
+  </table></div>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Règle stricte — le trading de news est un piège pour le particulier</div>
+    <p>Pendant une annonce majeure : spreads ×5-20, slippage massif, whipsaw dans les deux sens en quelques secondes. Les algorithmes tradent la donnée en millisecondes — vous êtes structurellement perdant.</p>
+    <p><strong>Protocole :</strong> ① calendrier consulté chaque matin, annonces rouges notées · ② aucune nouvelle position dans les 30-60 min précédant une annonce rouge · ③ position ouverte avant l'annonce → clôturer, réduire ou accepter consciemment le risque de gap · ④ re-trader seulement 15-60 min après, quand une direction propre émerge.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s33"><span class="idx">3.3</span> Sentiment de marché et corrélations inter-actifs</h3>
+  <div class="card-grid reveal">
+    <div class="card"><div class="c-icon" style="background:var(--green-soft)">🌤</div><h5>Risk-On (appétit)</h5><p>Optimisme → flux vers actions, crypto, devises à haut rendement (AUD, NZD) ; fuite des valeurs refuges.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--red-soft)">⛈</div><h5>Risk-Off (aversion)</h5><p>Peur (crise, géopolitique, mauvaise macro) → flux vers USD, JPY, CHF, or, obligations d'État ; ventes d'actions et de crypto.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--gold-soft)">📊</div><h5>Indicateurs de sentiment</h5><p><strong>VIX</strong> : &lt;15 complaisance, &gt;25-30 stress marqué. <strong>DXY</strong> : force du dollar (euro ~58 % du panier). COT, put/call, Fear &amp; Greed — en contexte, pas en signal.</p></div>
+  </div>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Actif</th><th>Corrélé positivement avec</th><th>Corrélé négativement avec</th></tr>
+    <tr><td><strong>DXY (USD)</strong></td><td>Taux US réels</td><td>EUR/USD (mécanique), Or, BTC, matières premières</td></tr>
+    <tr><td><strong>Or (XAU)</strong></td><td>Peur, baisse des taux réels</td><td>DXY, taux réels</td></tr>
+    <tr><td><strong>BTC</strong></td><td>Nasdaq / risk-on (variable selon les régimes)</td><td>DXY, resserrement de liquidité</td></tr>
+    <tr><td><strong>S&amp;P 500</strong></td><td>Sentiment risk-on, liquidité</td><td>VIX (quasi mécanique)</td></tr>
+    <tr><td><strong>AUD, NZD</strong></td><td>Matières premières, risk-on</td><td>Risk-off</td></tr>
+  </table></div>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Les corrélations sont instables</div>
+    <p>BTC a été « or numérique » décorrélé, puis actif risqué corrélé au Nasdaq, selon les périodes. Vérifiez la corrélation <strong>actuelle</strong> (fenêtre glissante 30-90 jours). Usage principal : <strong>contrôle du risque</strong> — être long EUR/USD, long GBP/USD et short DXY, ce n'est pas 3 trades, c'est <strong>3 fois le même trade</strong>.</p>
+  </div>
+
+  <div class="recap reveal">
+    <div class="rtitle">📌 À retenir du Module 3</div>
+    <ul>
+      <li>Les taux d'intérêt sont la gravité des marchés ; le CPI pilote les anticipations de taux.</li>
+      <li>On trade l'écart au consensus, pas la donnée brute.</li>
+      <li>Annonces rouges = spreads explosés + slippage → on n'y trade pas, on les gère.</li>
+      <li>Les corrélations servent surtout à éviter d'empiler le même risque sans le savoir.</li>
+    </ul>
+  </div>
+
+  <div class="quiz reveal" id="quiz3"></div>
+</section>
+<!-- ============ MODULE 4 ============ -->
+<section id="module4" class="module m4">
+  <div class="module-head reveal">
+    <div class="module-eyebrow">Module 4 · Élément Clé</div>
+    <h2>Psychologie, Biais Cognitifs &amp; Discipline</h2>
+    <p class="sub">Donnez une stratégie profitable à 100 débutants : moins de 10 en tireront un profit. La différence vient de l'<strong style="color:var(--text)">exécution sous émotion</strong>. Le marché est une machine à transformer vos failles psychologiques en pertes financières.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s41"><span class="idx">4.1</span> Les 4 démons du trader</h3>
+  <div class="card-grid reveal">
+    <div class="card">
+      <div class="c-icon" style="background:var(--orange-soft)">🏃</div><h5>1 · Le FOMO</h5>
+      <p>Le prix explose sans vous → vous entrez en retard, au pire prix, sans setup, souvent au sommet exact — là où les pros prennent leurs profits… sur vous.</p>
+      <div class="antidote"><b>Antidotes</b>Mantra : « Rater un trade coûte 0. Un mauvais trade coûte de l'argent ET de la confiance. » Interdiction d'entrer sur une bougie déjà étendue (&gt; 1,5× la moyenne). Le trade doit venir à VOUS (ordre limit), pas l'inverse.</div>
+    </div>
+    <div class="card">
+      <div class="c-icon" style="background:var(--red-soft)">🔥</div><h5>2 · Le Revenge Trading</h5>
+      <p>Après une perte, besoin de « se refaire » → réentrée impulsive, taille doublée → deuxième perte plus grosse → spirale. <strong>Mécanisme n°1 de destruction de compte.</strong></p>
+      <div class="antidote"><b>Antidotes mécaniques</b>Règle des 2 pertes : 2 trades perdants → journée terminée, sans négociation. Perte journalière max −2 à −3 % → arrêt automatique. Pause physique de 15 min loin de l'écran après toute perte.</div>
+    </div>
+    <div class="card">
+      <div class="c-icon" style="background:var(--blue-soft)">😨</div><h5>3 · La peur de perdre</h5>
+      <p>Paralysie sur les setups valides ; gagnants coupés trop tôt (0,3R au lieu de 2R) ; stop déplacé plus loin pour « laisser de la place ».</p>
+      <div class="antidote"><b>Antidotes</b>Si vous avez peur, la position est trop grosse (règle du 1 %). Une perte conforme au plan est un BON trade : le coût statistique normal de votre edge. Le stop placé à l'entrée ne se touche plus JAMAIS (sauf pour le rapprocher).</div>
+    </div>
+    <div class="card">
+      <div class="c-icon" style="background:var(--gold-soft)">👑</div><h5>4 · La sur-confiance</h5>
+      <p>Série de gains → invincibilité → tailles augmentées, setups médiocres, règles « assouplies » → le marché reprend tout. Les pires drawdowns suivent les meilleures séries.</p>
+      <div class="antidote"><b>Antidotes</b>Taille fixe en % quoi qu'il arrive (elle croît avec le compte, jamais avec l'ego). Après 4-5 gains : checklist relue avant chaque entrée. Une série de 5 gains à 50 % de winrate = variance normale, pas du génie.</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title reveal" id="s42"><span class="idx">4.2</span> Les biais cognitifs qui vident les comptes</h3>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Biais</th><th>Manifestation en trading</th><th>Parade</th></tr>
+    <tr><td><strong>Confirmation</strong></td><td>Ne chercher que les infos validant sa position</td><td>Écrire avant chaque trade : « J'ai tort si… »</td></tr>
+    <tr><td><strong>Aversion à la perte</strong> (Kahneman)</td><td>Une perte fait ~2× plus mal qu'un gain ne fait plaisir → on coupe les gains, on laisse courir les pertes</td><td>SL/TP placés À L'AVANCE, exécution automatique</td></tr>
+    <tr><td><strong>Coût irrécupérable</strong></td><td>« J'ai déjà perdu 300 $, je ne peux pas couper » → moyenner à la baisse</td><td>Le marché se moque de votre prix d'entrée. Seule question : le setup est-il encore valide ?</td></tr>
+    <tr><td><strong>Récence</strong></td><td>3 pertes → « stratégie morte » ; 3 gains → « génie »</td><td>Juger sur 30-50 trades minimum, jamais moins</td></tr>
+    <tr><td><strong>Illusion de contrôle</strong></td><td>Multiplier analyses et indicateurs pour « être sûr »</td><td>Chaque trade est ~aléatoire ; seule la série est contrôlable</td></tr>
+    <tr><td><strong>Survivant</strong></td><td>Copier les influenceurs qui affichent leurs gains (jamais leurs pertes)</td><td>Se méfier de tout track record invérifiable</td></tr>
+    <tr><td><strong>Ancrage</strong></td><td>Rester fixé sur un prix (« BTC doit revenir à mon entrée »)</td><td>Analyser chaque graphique comme sans position</td></tr>
+  </table></div>
+
+  <h3 class="sub-title reveal" id="s43"><span class="idx">4.3</span> La routine quotidienne du trader pro</h3>
+  <p class="reveal"><strong>La performance ne se joue pas pendant le trade, mais avant et après.</strong></p>
+  <h4 class="reveal">🌅 Avant la session (30-45 min)</h4>
+  <ol class="steps reveal">
+    <li><strong>État personnel (2 min) :</strong> sommeil, stress, fatigue ? Note /10. <strong style="color:var(--red)">Sous 6/10 → pas de trading aujourd'hui.</strong> Personne ne vous oblige à trader — c'est votre super-pouvoir de particulier.</li>
+    <li><strong>Calendrier économique (5 min) :</strong> annonces rouges → heures notées, fenêtres d'interdiction définies.</li>
+    <li><strong>Contexte macro (5 min) :</strong> risk-on/off ? DXY ? Actualité majeure ?</li>
+    <li><strong>Analyse top-down (15-20 min) :</strong> 3-5 actifs MAX : Daily → H4 → H1. Zones clés marquées. Scénarios écrits : « Si le prix atteint X et montre Y, alors j'exécute Z. »</li>
+    <li><strong>Plan écrit du jour :</strong> setups attendus, alertes de prix posées (inutile de fixer l'écran).</li>
+  </ol>
+  <h4 class="reveal">⚡ Pendant la session</h4>
+  <ul class="clean reveal">
+    <li>Exécuter <strong>uniquement</strong> les scénarios écrits le matin. Un trade non planifié = interdit, même « évident ».</li>
+    <li>Position ouverte : SL et TP placés → <strong>intervention minimale</strong>.</li>
+    <li>Aucune modification de plan en cours de position sous émotion.</li>
+  </ul>
+  <h4 class="reveal">🌙 Après la session — débriefing (15 min)</h4>
+  <ul class="clean reveal">
+    <li>Journal rempli pour CHAQUE trade — y compris les setups vus et non pris.</li>
+    <li>Question centrale : <strong>« Ai-je respecté mon plan ? »</strong> (et non « ai-je gagné ? »)</li>
+    <li>Note d'exécution : A (100 % conforme), B (écart mineur), C (violation).</li>
+    <li>Un trade gagnant en violation du plan = <strong>noté C</strong> et traité comme un échec : le poison le plus dangereux, il récompense l'indiscipline.</li>
+  </ul>
+  <h4 class="reveal">📅 Revue hebdomadaire (1h, le week-end)</h4>
+  <ul class="clean reveal">
+    <li>Relire tous les trades, captures d'écran annotées.</li>
+    <li>Statistiques : winrate, R moyen, respect du plan (%).</li>
+    <li>Identifier UNE erreur récurrente → UN objectif de correction (un seul).</li>
+  </ul>
+
+  <h3 class="sub-title reveal" id="s44"><span class="idx">4.4</span> Le journal de trading : votre meilleur mentor</h3>
+  <p class="reveal"><strong>Sans journal, vous ne tradez pas — vous errez.</strong> Le journal transforme l'expérience en données, et les données en amélioration. C'est l'outil qui sépare le plus nettement amateurs et pros.</p>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Champ</th><th>Exemple</th></tr>
+    <tr><td>Date / Heure / Session</td><td>12/05, 14h30, session NY</td></tr>
+    <tr><td>Actif &amp; sens</td><td>EUR/USD, Long</td></tr>
+    <tr><td>Setup (nom du playbook)</td><td>« Pullback tendance H4 + retest S/R »</td></tr>
+    <tr><td>Entrée / SL / TP</td><td>1,0850 / 1,0820 / 1,0925</td></tr>
+    <tr><td>Risque % et R planifié</td><td>1 % ; RRR 2,5</td></tr>
+    <tr><td>Résultat en R</td><td>+2,5R / −1R / +0,8R (sortie anticipée : pourquoi ?)</td></tr>
+    <tr><td>État émotionnel /10</td><td>Calme 8/10 → nerveux 5/10 après entrée</td></tr>
+    <tr><td>Note d'exécution</td><td>A / B / C</td></tr>
+    <tr><td>Captures avant + après</td><td>(lien)</td></tr>
+    <tr><td>Leçon en 1 phrase</td><td>« Entré 10 pips trop tôt, avant le signal de rejet »</td></tr>
+  </table></div>
+  <div class="callout tip reveal">
+    <div class="ctitle">💡 Ce que le journal révèle après 50-100 trades</div>
+    <p>Vos heures/sessions réellement profitables · vos setups à espérance positive vs ceux à supprimer · le coût chiffré exact de vos violations de plan (souvent LA différence entre compte positif et négatif) · votre RRR réel vs théorique.</p>
+  </div>
+
+  <div class="recap reveal">
+    <div class="rtitle">📌 À retenir du Module 4</div>
+    <ul>
+      <li>Les parades émotionnelles doivent être <strong>mécaniques</strong> (règles d'arrêt automatiques), pas volontaristes.</li>
+      <li>2 pertes/jour ou −2 % → journée terminée. Sans exception.</li>
+      <li>On juge un trade sur le respect du processus, jamais sur son résultat.</li>
+      <li>Journal obligatoire. Échantillons de 30+ trades avant tout jugement sur une stratégie.</li>
+    </ul>
+  </div>
+
+  <div class="quiz reveal" id="quiz4"></div>
+</section>
+
+<!-- ============ MODULE 5 ============ -->
+<section id="module5" class="module m5">
+  <div class="module-head reveal">
+    <div class="module-eyebrow">Module 5 · Niveau Pro</div>
+    <h2>Risk Management &amp; Money Management Strict</h2>
+    <p class="sub">LE module qui décide de votre survie. L'analyse technique fait gagner des trades ; le risk management fait gagner des carrières. Un trader médiocre en analyse mais rigoureux en risque survivra ; un excellent analyste sans gestion du risque sera ruiné. Sans exception connue.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s51"><span class="idx">5.1</span> La règle absolue : risquer au maximum 1 % par trade</h3>
+  <p class="reveal"><strong>Définition du risque par trade :</strong> montant perdu si le stop-loss est touché — PAS la taille de la position, PAS la marge utilisée.</p>
+  <div class="formula reveal">
+    <div class="f-label">La règle</div>
+    Risque (€) = Capital × <span class="hl">1 %</span><br>
+    <span class="dim">→ C'est ce montant, et rien d'autre, que le marché peut vous prendre sur un trade.</span>
+  </div>
+  <h4 class="reveal">Pourquoi 1 % — la démonstration mathématique</h4>
+  <p class="reveal">Toute stratégie, même excellente, traverse des séries de pertes. Avec un winrate de 50 %, sur 100 trades, une série de 6-7 pertes d'affilée est <strong>statistiquement attendue</strong> (pas possible : attendue).</p>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Risque/trade</th><th>Après 7 pertes consécutives</th><th>Gain requis pour récupérer</th><th>Verdict</th></tr>
+    <tr><td><strong>1 %</strong></td><td>−6,8 %</td><td>+7,3 %</td><td class="ok">Égratignure — on continue sereinement</td></tr>
+    <tr><td><strong>2 %</strong></td><td>−13,2 %</td><td>+15,2 %</td><td class="warn">Inconfortable mais gérable</td></tr>
+    <tr><td><strong>5 %</strong></td><td>−30,2 %</td><td>+43,2 %</td><td class="ko">Psychologiquement dévastateur</td></tr>
+    <tr><td><strong>10 %</strong></td><td>−52,2 %</td><td>+109 %</td><td class="ko">Compte quasi mort</td></tr>
+  </table></div>
+
+  <h4 class="reveal">La formule universelle de dimensionnement de position</h4>
+  <div class="formula reveal">
+    <div class="f-label">La formule la plus importante de tout ce cours</div>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="grn">Capital × Risque%</span><br>
+    Taille de position&nbsp;=&nbsp;──────────────────────<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="rd">Distance au Stop-Loss</span>
+  </div>
+
+  <!-- CALCULATEUR INTERACTIF -->
+  <div class="calc reveal">
+    <h4>🧮 Calculateur de taille de position</h4>
+    <div class="calc-sub">Formule du cours appliquée en direct — le stop se place d'abord, la taille se calcule ensuite.</div>
+    <div class="calc-grid">
+      <div class="calc-field"><label>Marché</label>
+        <select id="cMarket">
+          <option value="forex">Forex (XXX/USD)</option>
+          <option value="stock">Actions / Crypto spot</option>
+        </select>
+      </div>
+      <div class="calc-field"><label>Capital ($)</label><input type="number" id="cCapital" value="5000" min="0"></div>
+      <div class="calc-field"><label>Risque (%)</label><input type="number" id="cRisk" value="1" min="0.1" max="10" step="0.1"></div>
+      <div class="calc-field" id="fPips"><label>Distance SL (pips)</label><input type="number" id="cPips" value="25" min="1"></div>
+      <div class="calc-field" id="fEntry" style="display:none"><label>Prix d'entrée ($)</label><input type="number" id="cEntry" value="50" min="0" step="0.01"></div>
+      <div class="calc-field" id="fStop" style="display:none"><label>Prix du stop ($)</label><input type="number" id="cStop" value="47.50" min="0" step="0.01"></div>
+    </div>
+    <div class="calc-out">
+      <div class="calc-res"><div class="rl">Risque en $</div><div class="rv" id="rRisk">50 $</div></div>
+      <div class="calc-res g"><div class="rl" id="rSizeLabel">Taille (lots)</div><div class="rv" id="rSize">0,20 lot</div></div>
+      <div class="calc-res"><div class="rl">Vérification</div><div class="rv" id="rCheck" style="font-size:14px">25 pips × 2 $/pip = 50 $ ✓</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-faint);margin:14px 0 0"><span id="cWarn" style="color:var(--red);display:none;font-weight:600">⚠ Risque &gt; 1 % : au-delà de la règle du cours. </span>Forex : 1 lot standard = 10 $/pip. Arrondir toujours vers le bas. Outil éducatif — pas un conseil en investissement.</p>
+  </div>
+
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Les 3 conséquences non négociables de cette formule</div>
+    <p>① <strong>Le stop se place d'abord, la taille se calcule ensuite.</strong> Jamais l'inverse : le stop va où le graphique l'exige. ② Stop proche → position plus grosse ; stop loin → position plus petite. <strong>Le risque en €, lui, ne change jamais.</strong> ③ Si la taille calculée est inférieure au minimum tradable → le trade ne se prend pas.</p>
+  </div>
+
+  <h4 class="reveal">Tableau de dimensionnement prêt à l'emploi (risque 1 %)</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Capital</th><th>Risque/trade</th><th>SL 10 pips</th><th>SL 20 pips</th><th>SL 30 pips</th><th>SL 50 pips</th></tr>
+    <tr><td>1 000 $</td><td>10 $</td><td>0,10 lot</td><td>0,05 lot</td><td>0,03 lot</td><td>0,02 lot</td></tr>
+    <tr><td>5 000 $</td><td>50 $</td><td>0,50 lot</td><td>0,25 lot</td><td>0,17 lot</td><td>0,10 lot</td></tr>
+    <tr><td>10 000 $</td><td>100 $</td><td>1,00 lot</td><td>0,50 lot</td><td>0,33 lot</td><td>0,20 lot</td></tr>
+    <tr><td>25 000 $</td><td>250 $</td><td>2,50 lots</td><td>1,25 lot</td><td>0,83 lot</td><td>0,50 lot</td></tr>
+    <tr><td>50 000 $</td><td>500 $</td><td>5,00 lots</td><td>2,50 lots</td><td>1,67 lot</td><td>1,00 lot</td></tr>
+  </table></div>
+  <h4 class="reveal">Les limites d'exposition globales (le 1 % ne suffit pas)</h4>
+  <ul class="clean reveal">
+    <li><strong>Risque total ouvert simultané : 3 % max</strong> — 3 positions corrélées = 1 seul risque de 3 %, à éviter.</li>
+    <li><strong>Perte journalière max : −2 à −3 %</strong> → arrêt de la journée.</li>
+    <li><strong>Perte hebdomadaire max : −5 %</strong> → arrêt de la semaine, revue complète du journal.</li>
+    <li><strong>Perte mensuelle max : −6 à −8 %</strong> → arrêt du réel, retour en démo jusqu'à diagnostic.</li>
+  </ul>
+
+  <h3 class="sub-title reveal" id="s52"><span class="idx">5.2</span> Le Risk/Reward Ratio : la vraie source de profitabilité</h3>
+  <div class="formula reveal">
+    <div class="f-label">RRR &amp; Espérance</div>
+    RRR = (TP − Entrée) ÷ (Entrée − SL)&nbsp;&nbsp;<span class="dim">[pour un achat]</span><br>
+    <span class="dim">Entrée 100 $, SL 98 $ (risque 2 $), TP 106 $ (gain 6 $) → RRR = 3 (on vise « 3R »)</span><br><br>
+    Espérance par trade (en R) = (<span class="grn">Winrate × RRR moyen</span>) − (<span class="rd">1 − Winrate</span>)
+  </div>
+  <h4 class="reveal">Le tableau qui change la vision du trading</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Winrate</th><th>RRR 1:1</th><th>RRR 1:2</th><th>RRR 1:3</th></tr>
+    <tr><td><strong>30 %</strong></td><td class="ko">−0,40R ✗</td><td class="ko">−0,10R ✗</td><td class="ok">+0,20R ✓</td></tr>
+    <tr><td><strong>40 %</strong></td><td class="ko">−0,20R ✗</td><td class="ok">+0,20R ✓</td><td class="ok">+0,60R ✓</td></tr>
+    <tr><td><strong>50 %</strong></td><td class="warn">0R (négatif après frais)</td><td class="ok">+0,50R ✓</td><td class="ok">+1,00R ✓</td></tr>
+    <tr><td><strong>60 %</strong></td><td class="ok">+0,20R ✓</td><td class="ok">+0,80R ✓</td><td class="ok">+1,40R ✓</td></tr>
+  </table></div>
+  <div class="callout key reveal">
+    <div class="ctitle">💡 Pourquoi 40 % de winrate peut être ultra-profitable</div>
+    <p>100 trades, winrate 40 %, RRR 2, risque 1 % (compte 10 000 $, ~100 $ par R) : 40 gagnants × +2R = <strong style="color:var(--green)">+80R</strong> · 60 perdants × −1R = <strong style="color:var(--red)">−60R</strong> · <strong>Net : +20R ≈ +20 %</strong> sur la série… en perdant 6 trades sur 10. Cherchez l'espérance, pas la fréquence de gains — le besoin d'« avoir raison » est un besoin d'ego. Règle : <strong>RRR minimum 1:2 planifié</strong> ; si la structure ne permet pas 2R → pas de trade.</p>
+  </div>
+
+  <h3 class="sub-title reveal" id="s53"><span class="idx">5.3</span> Le Drawdown : la mathématique de la survie</h3>
+  <p class="reveal"><strong>Définition :</strong> baisse du capital depuis son plus haut sommet (peak-to-trough), en %.</p>
+  <h4 class="reveal">L'asymétrie fatale des pertes</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Drawdown</th><th>Gain nécessaire pour revenir au sommet</th></tr>
+    <tr><td>−5 %</td><td>+5,3 %</td></tr>
+    <tr><td>−10 %</td><td>+11,1 %</td></tr>
+    <tr><td>−20 %</td><td>+25 %</td></tr>
+    <tr><td>−30 %</td><td>+42,9 %</td></tr>
+    <tr><td class="ko">−50 %</td><td class="ko"><strong>+100 %</strong></td></tr>
+    <tr><td class="ko">−80 %</td><td class="ko"><strong>+400 %</strong></td></tr>
+  </table></div>
+  <p class="reveal">Les pertes croissent linéairement, la récupération croît exponentiellement. À −50 %, il faut DOUBLER le compte juste pour revenir à zéro. <strong>La préservation du capital n'est pas une option défensive : c'est la stratégie offensive optimale.</strong></p>
+  <h4 class="reveal">Protocole de gestion du drawdown (à écrire dans votre plan)</h4>
+  <div class="table-wrap reveal"><table>
+    <tr><th>Niveau de drawdown</th><th>Action obligatoire</th></tr>
+    <tr><td><strong>−5 %</strong></td><td>Vigilance : revue du journal, vérification du respect des règles</td></tr>
+    <tr><td><strong>−8 %</strong></td><td><strong>Risque par trade réduit de moitié (0,5 %)</strong> jusqu'à retour à −4 %</td></tr>
+    <tr><td><strong>−10 %</strong></td><td>Pause de 3-5 jours + audit complet (marché ? exécution ? stratégie ?)</td></tr>
+    <tr><td><strong>−15 %</strong></td><td><strong>Arrêt du réel.</strong> Retour en démo jusqu'à 20 trades conformes au plan</td></tr>
+  </table></div>
+  <p class="reveal">Ce mécanisme est <strong>anti-fragile</strong> : plus vous perdez, moins vous risquez → la spirale de ruine devient mathématiquement impossible tant que les règles sont suivies.</p>
+  <ul class="clean reveal">
+    <li><strong>Risque de ruine :</strong> à 1 % de risque avec espérance positive, quasi nul ; à 10 % par trade, quasi certain à long terme — même avec une bonne stratégie.</li>
+    <li><strong>Frais et spread :</strong> à intégrer dans le calcul de R. Un scalpeur visant 5 pips avec 1 pip de spread sacrifie 20 % de son gain théorique à chaque trade.</li>
+    <li><strong>Le levier revisité :</strong> simple outil technique, jamais un objectif. La seule question valide : « combien je perds si mon stop est touché ? » Réponse : 1 %.</li>
+  </ul>
+
+  <div class="recap reveal">
+    <div class="rtitle">📌 À retenir du Module 5</div>
+    <ul>
+      <li>Stop d'abord (niveau technique), taille ensuite (formule). Risque fixe : 1 % max.</li>
+      <li>Espérance = (Winrate × RRR) − (1 − Winrate). C'est la SEULE équation qui paie.</li>
+      <li>RRR ≥ 2 planifié, sinon pas de trade.</li>
+      <li>Limites en cascade : −2 %/jour, −5 %/semaine, protocole de drawdown écrit et automatique.</li>
+      <li>À −50 %, il faut +100 %. Protéger le capital EST la stratégie.</li>
+    </ul>
+  </div>
+
+  <div class="quiz reveal" id="quiz5"></div>
+</section>
+<!-- ============ MODULE 6 ============ -->
+<section id="module6" class="module m6">
+  <div class="module-head reveal">
+    <div class="module-eyebrow">Module 6 · Avancé / Pro</div>
+    <h2>Stratégies Pro &amp; Plans de Trading Clés en Main</h2>
+    <p class="sub">Aucune stratégie n'est profitable « en soi » : une espérance légèrement positive ne se matérialise que si elle est exécutée à l'identique sur des dizaines de trades, avec le risk management du Module 5, et <strong style="color:var(--text)">backtestée puis validée en démo par VOUS</strong>. Ce sont des cadres éprouvés à tester — pas des distributeurs de billets.</p>
+  </div>
+
+  <!-- STRATEGIE A -->
+  <div class="strategy reveal" id="s61">
+    <div class="strategy-head">
+      <div class="s-letter" style="background:var(--blue-soft);color:var(--blue)">A</div>
+      <div><h4>Day Trading Breakout — Ouverture Londres/New York</h4>
+      <div class="s-tag">Indices (US500/NAS100, Micro futures), EUR/USD, GBP/USD · H4/H1 + M15 + M5 · 0-2 trades/session</div></div>
+    </div>
+    <div class="strategy-body">
+      <p style="margin-top:16px"><strong>Logique :</strong> les premières heures des grandes sessions concentrent le volume institutionnel. Le range pré-ouverture accumule des ordres ; sa cassure propre, dans le sens de la tendance de fond, offre un mouvement directionnel exploitable. Fenêtres : Londres 8h-11h GMT / New York 13h30-16h GMT.</p>
+      <div class="s-block"><div class="sb-title cond">☑ Conditions préalables (toutes obligatoires)</div>
+        <ol class="steps">
+          <li>Biais directionnel H4/H1 clair (structure + position vs EMA 200) — cassure tradée UNIQUEMENT dans ce sens</li>
+          <li>Range pré-ouverture identifiable en M15 (2h min de consolidation, bornes nettes)</li>
+          <li>Range ni trop étroit (&lt; coût ×5) ni trop large (SL ingérable)</li>
+          <li>Aucune annonce rouge dans les 60 min à venir</li>
+        </ol></div>
+      <div class="s-block"><div class="sb-title entry">🎯 Entrée (version conservatrice — recommandée)</div>
+        <ol class="steps">
+          <li>Cassure de la borne avec <strong>clôture M5/M15 franche</strong> hors du range (corps majoritairement dehors, pas une mèche)</li>
+          <li>Attendre le <strong>retest</strong> : le prix revient sur la borne cassée</li>
+          <li>Signal de rejet sur le retest (pin bar M5, englobante) → entrée à la clôture du signal</li>
+          <li>Pas de retest après 30-45 min → trade abandonné (on ne court pas après)</li>
+        </ol></div>
+      <div class="s-block"><div class="sb-title stop">🛑 Stop-loss</div>
+        <p>Sous/au-dessus de la mèche du signal de rejet, OU de l'autre côté du milieu du range — le plus proche des deux qui reste techniquement valide. Taille calculée avec la formule du Module 5.</p></div>
+      <div class="s-block"><div class="sb-title tp">💰 Take-profit &amp; gestion</div>
+        <ul class="clean">
+          <li>TP1 à +1R : clôture de 50 % + stop à breakeven → trade sans risque</li>
+          <li>TP2 à +2R minimum, idéalement sur le prochain niveau H1 significatif</li>
+          <li>Option : 25 % en stop suiveur sous les creux M15 successifs</li>
+          <li><strong>Sortie de temps :</strong> ni à TP1 ni stoppé après 2-3h → clôture manuelle</li>
+        </ul></div>
+      <div class="s-block"><div class="sb-title inv">❌ Invalidations</div>
+        <p>Retour et clôture du prix DANS le range après entrée → sortie immédiate sans attendre le stop.</p></div>
+    </div>
+  </div>
+
+  <!-- STRATEGIE B -->
+  <div class="strategy reveal" id="s62">
+    <div class="strategy-head">
+      <div class="s-letter" style="background:var(--green-soft);color:var(--green)">B</div>
+      <div><h4>Swing Trading Trend Following — EMA + Structure</h4>
+      <div class="s-tag">Tous marchés liquides · Weekly/Daily + H4 · 30-60 min/jour · 1-3 trades/semaine · Positions de 2 jours à 3 semaines</div></div>
+    </div>
+    <div class="strategy-body">
+      <p style="margin-top:16px"><strong>Logique :</strong> « The trend is your friend. » On rejoint une tendance installée sur son repli (pullback), au moment où elle redémarre. <strong style="color:var(--green)">La stratégie la plus adaptée aux débutants sérieux</strong> : signaux lents, temps de réflexion, coûts faibles, compatible avec un emploi.</p>
+      <div class="s-block"><div class="sb-title cond">☑ Conditions préalables</div>
+        <ol class="steps">
+          <li>Tendance Daily nette : structure HH/HL (ou LL/LH) + prix du bon côté de l'EMA 50 ET de l'EMA 200 Daily</li>
+          <li>Repli vers une <strong>zone de confluence</strong> : au moins 2 éléments parmi — polarité (ancien niveau cassé), EMA 20/50 H4-Daily, Golden Pocket (50-61,8 %), borne de canal</li>
+          <li>Repli correctif (bougies contre-tendance petites, sans conviction), la structure tient (dernier HL préservé)</li>
+        </ol></div>
+      <div class="s-block"><div class="sb-title entry">🎯 Entrée</div>
+        <ol class="steps">
+          <li>Prix dans la zone de confluence</li>
+          <li>Signal de reprise en H4/Daily : pin bar, englobante dans le sens de la tendance, ou micro-cassure de structure en H1</li>
+          <li>Entrée à la clôture de la bougie signal (ou ordre limit à 50 % de son corps)</li>
+        </ol></div>
+      <div class="s-block"><div class="sb-title stop">🛑 Stop-loss</div>
+        <p>Sous le creux du repli (achat), avec marge de 0,5-1× l'ATR H4 (<em>ATR : amplitude moyenne des bougies, pour placer le stop hors du bruit</em>). Si le stop offre moins de 2R jusqu'au premier objectif → pas de trade.</p></div>
+      <div class="s-block"><div class="sb-title tp">💰 Take-profit &amp; gestion</div>
+        <ul class="clean">
+          <li>TP1 : dernier sommet de la tendance — 50 % + breakeven</li>
+          <li>TP2 : extension / prochain niveau Weekly, ≥ 3R total visé</li>
+          <li>Trailing : stop remonté sous chaque nouveau HL Daily validé</li>
+          <li><strong>Interdiction absolue :</strong> élargir le stop, moyenner une position perdante, « donner encore une chance »</li>
+        </ul></div>
+      <div class="s-block"><div class="sb-title inv">❌ Invalidations</div>
+        <p>Clôture Daily au-delà du stop technique (cassure de structure) ; changement macro majeur ; annonce rouge imminente → réduire ou couvrir consciemment.</p></div>
+    </div>
+  </div>
+
+  <!-- STRATEGIE C -->
+  <div class="strategy reveal" id="s63">
+    <div class="strategy-head">
+      <div class="s-letter" style="background:var(--purple-soft);color:var(--purple)">C</div>
+      <div><h4>Scalping / Intraday sur zones de liquidité (concepts SMC)</h4>
+      <div class="s-tag">EUR/USD, indices, BTC/ETH uniquement · H1 + M5/M1 · Heures de forte liquidité · 1-3 trades/session max</div></div>
+    </div>
+    <div class="strategy-body">
+      <div class="callout danger" style="margin-top:16px">
+        <div class="ctitle">⚠ Réservée aux traders ayant 6-12 mois de pratique rentable ou neutre sur A/B</div>
+        <p>Exécution rapide, tolérance zéro aux erreurs, coûts de transaction critiques.</p>
+      </div>
+      <p><strong>Logique (SMC vulgarisé honnêtement) :</strong> les stops des particuliers s'accumulent à des endroits prévisibles — sous les creux « évidents », au-dessus des sommets « évidents », aux bornes des ranges (= <strong>liquidité</strong>). Les gros intervenants en ont besoin pour remplir leurs ordres sans décaler le prix. D'où le schéma récurrent : <strong>balayage du niveau évident (stop hunt / liquidity sweep) → retournement rapide</strong>. On trade le retournement APRÈS le balayage — les fausses cassures du 2.3, avec un cadre précis.</p>
+      <div class="s-block"><div class="sb-title cond">☑ Identification des zones (préparation H1)</div>
+        <ol class="steps">
+          <li>Marquer les pools de liquidité : equal highs/lows, bornes du range asiatique, plus haut/bas de la veille (PDH/PDL)</li>
+          <li>Noter le biais H4 : seuls les sweeps permettant de rejoindre ce biais sont pris</li>
+        </ol></div>
+      <div class="s-block"><div class="sb-title entry">🎯 Entrée (exemple : achat après sweep d'un creux)</div>
+        <ol class="steps">
+          <li>Le prix <strong>perce</strong> le creux évident (déclenche les stops), mèche/impulsion rapide</li>
+          <li><strong>Réintégration immédiate</strong> : clôture M5 au-dessus du niveau percé en 1-3 bougies (sinon vraie cassure → aucun trade)</li>
+          <li>Confirmation : micro-cassure de structure haussière en M1/M5 (premier LH local cassé à la hausse)</li>
+          <li>Entrée sur le retest de cette micro-cassure</li>
+        </ol></div>
+      <div class="s-block"><div class="sb-title stop">🛑 Stop-loss</div>
+        <p>Quelques ticks/pips sous l'extrême de la mèche de sweep. C'est LA force du setup : stop très serré → RRR élevé à risque constant.</p></div>
+      <div class="s-block"><div class="sb-title tp">💰 Take-profit &amp; gestion</div>
+        <ul class="clean">
+          <li>TP1 : liquidité opposée la plus proche (ex. sommet du range) — 50 % + breakeven</li>
+          <li>TP2 : 2-3R ou le pool de liquidité H1 suivant</li>
+          <li>Gestion éclair : si le prix ne part pas en 5-15 min → sortie. Un sweep qui marche, marche vite.</li>
+        </ul></div>
+      <div class="s-block"><div class="sb-title inv">❌ Invalidations</div>
+        <p>Pas de réintégration rapide ; sweep contre le biais H4 ; session sans volume ; deuxième perce du même niveau (le niveau est mort).</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub-title reveal" id="s64"><span class="idx">6.4</span> Le Trading Plan complet — contrat avec vous-même</h3>
+  <p class="reveal">Votre plan de trading est un <strong>contrat écrit, imprimé, affiché</strong>. S'il n'est pas écrit, il n'existe pas. Relu chaque matin, révisé chaque mois, jamais en cours de position.</p>
+  <div class="card-grid reveal">
+    <div class="card"><div class="c-icon" style="background:var(--blue-soft)">👤</div><h5>1 · Identité de trader</h5><p>Style (Swing/Day/Scalp) · marchés autorisés (3-5 max) · sessions/horaires · temps disponible · stratégies autorisées (nom + version). <strong>Tout trade hors de ces stratégies est interdit.</strong></p></div>
+    <div class="card"><div class="c-icon" style="background:var(--red-soft)">🛡</div><h5>2 · Règles de risque (non négociables)</h5><p>Risque/trade max 1 % · risque simultané max 3 % · positions corrélées = UNE position · −2 % ou 2 pertes/jour → STOP · −5 %/semaine → STOP + revue · −8 % → risque ÷2 ; −15 % → démo · RRR min 1:2.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--gold-soft)">🔁</div><h5>3 · Routine</h5><p>Pré-session : état perso /10, calendrier éco, top-down, scénarios écrits, alertes posées. Post-session : journal à 100 %, note A/B/C. Hebdo : statistiques + 1 axe d'amélioration unique.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--orange-soft)">⚖</div><h5>4 · Règles de conduite</h5><p>Jamais de trade hors playbook · jamais d'élargissement de stop / moyenne à la baisse · jamais de trade à ±30-60 min d'une annonce rouge · jamais si état perso &lt; 6/10 · taille TOUJOURS issue de la formule.</p></div>
+    <div class="card"><div class="c-icon" style="background:var(--green-soft)">🎯</div><h5>5 · Objectifs de processus (pas de montant !)</h5><p>≥ 90 % de trades notés A sur le mois · journal rempli à 100 % · 0 violation des règles de risque.</p></div>
+  </div>
+
+  <!-- CHECKLIST INTERACTIVE -->
+  <div class="checklist reveal">
+    <h4>✅ Checklist d'exécution avant chaque trade</h4>
+    <div class="ch-sub">60 secondes, obligatoire. Cochez chaque case — 10/10 requis pour exécuter.</div>
+    <div id="checkItems">
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>1.</strong> Ce setup figure-t-il dans mon playbook ? (nom exact)</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>2.</strong> Le biais du timeframe supérieur est-il aligné ?</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>3.</strong> Ai-je AU MOINS 3 confluences ? (lesquelles)</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>4.</strong> Annonce rouge dans les 60 min ? → si oui, STOP</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>5.</strong> Mon niveau d'invalidation (SL) est-il technique et précis ?</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>6.</strong> RRR planifié ≥ 2 jusqu'au TP1/TP2 ?</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>7.</strong> Taille calculée par la formule ? (risque en € et en %)</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>8.</strong> SL et TP placés EN MÊME TEMPS que l'entrée ?</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>9.</strong> Sous ma limite de risque simultané / de pertes du jour ?</div></div>
+      <div class="check-item"><div class="box">✓</div><div class="txt"><strong>10.</strong> État émotionnel ≥ 6/10 ? Pas de FOMO/revenge en cours ?</div></div>
+    </div>
+    <div class="check-verdict" id="checkVerdict">✗ PAS DE TRADE — 0/10. Une seule case manquante suffit. Le prochain setup arrive toujours.</div>
+  </div>
+
+  <h3 class="sub-title reveal" id="s65"><span class="idx">6.5</span> Feuille de route : de zéro à opérationnel en 12 mois</h3>
+  <div class="roadmap reveal">
+    <div class="road-step"><div class="rs-phase">Phase 1 · Mois 1-2</div><h5>Formation</h5><p>Ce guide, maîtrise des Modules 1-5, choix d'UNE stratégie.</p><div class="rs-crit">✓ Passage : formules de position récitées sans erreur</div></div>
+    <div class="road-step"><div class="rs-phase">Phase 2 · Mois 2-4</div><h5>Backtest</h5><p>100+ setups historiques de la stratégie choisie, relevés dans un tableur (winrate, R moyen, drawdown max).</p><div class="rs-crit">✓ Passage : espérance positive démontrée sur l'échantillon</div></div>
+    <div class="road-step"><div class="rs-phase">Phase 3 · Mois 4-7</div><h5>Démo</h5><p>Exécution en temps réel, taille réaliste, journal complet.</p><div class="rs-crit">✓ Passage : 50+ trades, ≥ 90 % de notes A, espérance ≥ 0</div></div>
+    <div class="road-step"><div class="rs-phase">Phase 4 · Mois 7-12</div><h5>Réel micro</h5><p>Capital réduit (que vous pouvez perdre intégralement), risque 0,5 %.</p><div class="rs-crit">✓ Passage : 3 mois consécutifs sans violation, drawdown &lt; 10 %</div></div>
+    <div class="road-step"><div class="rs-phase">Phase 5 · Année 2+</div><h5>Montée progressive</h5><p>Risque 1 %, capital augmenté par paliers uniquement après trimestres conformes.</p><div class="rs-crit">✓ Le critère : la régularité, pas la performance</div></div>
+  </div>
+  <div class="callout danger reveal">
+    <div class="ctitle">⚠ Attentes réalistes — à lire deux fois</div>
+    <p>Un excellent trader particulier vise <strong>quelques % par mois en moyenne, avec des mois négatifs</strong> — pas des doublements de compte. Quiconque promet mieux vend quelque chose. Les 12 premiers mois, votre objectif n'est PAS de gagner de l'argent : c'est de <strong>ne pas en perdre en apprenant à exécuter parfaitement</strong>. Un petit compte ne se « fait pas grossir » par le levier, mais par les compétences + l'épargne régulière.</p>
+  </div>
+
+  <div class="quiz reveal" id="quiz6"></div>
+</section>
+
+<!-- ============ CONCLUSION ============ -->
+<section id="conclusion" class="module">
+  <div class="module-head reveal">
+    <div class="module-eyebrow" style="color:var(--gold);background:var(--gold-soft);border:1px solid rgba(232,179,82,.3)">Conclusion</div>
+    <h2>Les 10 Commandements du Trader</h2>
+  </div>
+  <div class="commandments reveal">
+    <div class="cmd"><b>Tu protégeras ton capital avant de chercher le profit</b>À −50 %, il faut +100 %.</div>
+    <div class="cmd"><b>Tu risqueras 1 % maximum par trade</b>Calculé par la formule, jamais à l'intuition.</div>
+    <div class="cmd"><b>Tu placeras ton stop-loss AVANT d'entrer</b>Et tu ne l'élargiras jamais.</div>
+    <div class="cmd"><b>Tu ne prendras que des trades à RRR ≥ 2</b>Avec au moins 3 confluences.</div>
+    <div class="cmd"><b>Tu traderas le plan, pas tes émotions</b>2 pertes ou −2 % = journée finie.</div>
+    <div class="cmd"><b>Tu tiendras ton journal religieusement</b>Et jugeras sur 30+ trades, jamais sur 3.</div>
+    <div class="cmd"><b>Tu respecteras le calendrier économique</b>Les annonces rouges ne se tradent pas, elles se gèrent.</div>
+    <div class="cmd"><b>Tu penseras en probabilités</b>Chaque trade est un tirage ; seule la série compte.</div>
+    <div class="cmd"><b>Tu resteras petit et sélectif</b>C'est ton seul avantage sur les institutionnels.</div>
+    <div class="cmd"><b>Tu accepteras que la discipline ennuyeuse batte le génie indiscipliné</b>Toujours, sur la durée.</div>
+  </div>
+  <footer class="reveal">
+    <p class="f-quote">« Le trading n'est pas un sprint vers la richesse : c'est un artisanat de précision où l'on est payé pour sa discipline, sa patience et sa gestion du risque. »</p>
+    <p>Fin du guide · Bonne route, et protégez votre capital · Document éducatif — ne constitue pas un conseil en investissement</p>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+<button class="install-btn" id="installBtn">📲 Installer l'app</button>
+<div class="install-toast" id="installToast">Sur iPhone/iPad : appuyez sur <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong> pour installer ce guide.</div>
+
+<script>
+// ---------- Mobile menu ----------
+const sidebar=document.getElementById('sidebar');
+const backdrop=document.getElementById('backdrop');
+function openSidebar(){sidebar.classList.add('open');backdrop.classList.add('show')}
+function closeSidebar(){sidebar.classList.remove('open');backdrop.classList.remove('show')}
+document.getElementById('menuBtn').addEventListener('click',()=>{sidebar.classList.contains('open')?closeSidebar():openSidebar()});
+document.getElementById('sidebarClose').addEventListener('click',closeSidebar);
+backdrop.addEventListener('click',closeSidebar);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
+sidebar.addEventListener('click',e=>{if(e.target.tagName==='A'&&window.innerWidth<=980)closeSidebar()});
+
+// ---------- Scroll reveal ----------
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ---------- Scroll spy + progress ----------
+const navLinks=[...document.querySelectorAll('.nav-link')];
+const subLinks=[...document.querySelectorAll('.nav-sub a')];
+const sections=[...document.querySelectorAll('section[id]')];
+const subTargets=subLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  const y=window.scrollY+140;
+  // main sections
+  let cur=sections[0];
+  for(const s of sections){if(s.offsetTop<=y)cur=s}
+  navLinks.forEach(l=>{const on=l.getAttribute('href')==='#'+cur.id;l.classList.toggle('active',on);l.parentElement.classList.toggle('open',on)});
+  // sub
+  let curSub=null;
+  for(const t of subTargets){if(t.offsetTop<=y)curSub=t}
+  subLinks.forEach(a=>a.classList.toggle('active',curSub&&a.getAttribute('href')==='#'+curSub.id));
+  // progress
+  const h=document.documentElement;
+  const pct=Math.min(100,Math.round(window.scrollY/(h.scrollHeight-h.clientHeight)*100));
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressPct').textContent=pct+' %';
+  document.getElementById('mobileProgressFill').style.width=pct+'%';
+  document.getElementById('backToTop').classList.toggle('show',window.scrollY>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+document.getElementById('backToTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// ---------- Calculateur ----------
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const market=$('cMarket').value;
+  const cap=parseFloat($('cCapital').value)||0;
+  const risk=parseFloat($('cRisk').value)||0;
+  const riskUsd=cap*risk/100;
+  $('cWarn').style.display=risk>1?'inline':'none';
+  $('rRisk').textContent=fmt(riskUsd,0)+' $';
+  if(market==='forex'){
+    $('fPips').style.display='block';$('fEntry').style.display='none';$('fStop').style.display='none';
+    $('rSizeLabel').textContent='Taille (lots)';
+    const pips=parseFloat($('cPips').value)||0;
+    if(pips>0&&riskUsd>0){
+      const lots=Math.floor(riskUsd/(pips*10)*100)/100; // arrondi vers le bas
+      $('rSize').textContent=fmt(lots)+' lot'+(lots>=2?'s':'');
+      $('rCheck').textContent=pips+' pips × '+fmt(lots*10)+' $/pip ≈ '+fmt(pips*lots*10,0)+' $ ✓';
+    }else{$('rSize').textContent='—';$('rCheck').textContent='—'}
+  }else{
+    $('fPips').style.display='none';$('fEntry').style.display='block';$('fStop').style.display='block';
+    $('rSizeLabel').textContent='Quantité (unités)';
+    const entry=parseFloat($('cEntry').value)||0;
+    const stop=parseFloat($('cStop').value)||0;
+    const dist=Math.abs(entry-stop);
+    if(dist>0&&riskUsd>0){
+      const qty=Math.floor(riskUsd/dist*10000)/10000;
+      const qtyDisp=qty>=1?Math.floor(qty):qty;
+      $('rSize').textContent=fmt(qtyDisp,qty>=1?0:4);
+      $('rCheck').textContent=fmt(qtyDisp,qty>=1?0:4)+' × '+fmt(dist)+' $ ≈ '+fmt(qtyDisp*dist,0)+' $ · position '+fmt(qtyDisp*entry,0)+' $';
+    }else{$('rSize').textContent='—';$('rCheck').textContent='Distance au stop = 0'}
+  }
+}
+['cMarket','cCapital','cRisk','cPips','cEntry','cStop'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+
+// ---------- Checklist ----------
+const items=[...document.querySelectorAll('.check-item')];
+const verdict=$('checkVerdict');
+items.forEach(it=>it.addEventListener('click',()=>{
+  it.classList.toggle('done');
+  const n=items.filter(i=>i.classList.contains('done')).length;
+  if(n===10){verdict.classList.add('go');verdict.textContent='✓ 10/10 — Exécuter le plan, puis NE PLUS INTERVENIR hors règles de gestion prévues.'}
+  else{verdict.classList.remove('go');verdict.textContent='✗ PAS DE TRADE — '+n+'/10. Une seule case manquante suffit. Le prochain setup arrive toujours.'}
+}));
+
+// ---------- Quiz engine ----------
+const QUIZZES={
+  1:[
+    {q:"Quelle est la différence fondamentale entre trading et investissement ?",opts:["Le trading utilise uniquement des actions, l'investissement des devises","Le trading capture des fluctuations de prix sur un horizon court, l'investissement vise la croissance de la valeur intrinsèque sur des années","Il n'y a aucune différence réelle","L'investissement nécessite toujours un effet de levier"],correct:1,explain:"Ce sont deux métiers différents : horizon, objectif et analyse dominante opposés (voir tableau du 1.1)."},
+    {q:"Que représente le « spread » sur un marché ?",opts:["Une commission fixe prélevée par l'État","L'écart entre le meilleur prix Bid et le meilleur prix Ask","Le nombre de lots disponibles","La marge exigée par le broker"],correct:1,explain:"Le spread est l'écart Bid-Ask, un coût implicite payé à chaque aller-retour."},
+    {q:"Pourquoi le scalping est-il déconseillé aux débutants malgré son attrait de « gains rapides » ?",opts:["Il est interdit par la loi dans la plupart des pays","Les coûts de transaction sont proportionnellement énormes et le stress est maximal","Il ne fonctionne que sur les crypto-monnaies","Il nécessite un capital minimum de 100 000 $"],correct:1,explain:"Le scalping est le style le plus difficile : décisions en quelques secondes, coûts élevés relativement au gain visé."},
+    {q:"Un levier de 10x transforme une variation de prix de −1 % en quelle perte sur votre capital engagé ?",opts:["−1 %","−0,1 %","−10 %","−100 %"],correct:2,explain:"Le levier accélère le résultat dans les deux sens : ±1 % du prix devient ±10 % du capital engagé avec un levier 10x."},
+    {q:"Quel est le véritable avantage (« edge ») du trader particulier face aux institutionnels ?",opts:["Sa vitesse d'exécution supérieure","Son accès à des informations privilégiées","Sa patience, sa sélectivité et sa liberté de ne pas trader","Sa puissance de calcul algorithmique"],correct:2,explain:"Le particulier ne bat jamais les institutionnels sur la vitesse ou l'information — son edge est ailleurs : sélectivité et discipline."}
+  ],
+  2:[
+    {q:"Que signifie la séquence « HH / HL » dans la lecture de structure de marché ?",opts:["Half High / Half Low, une figure chartiste rare","Higher High / Higher Low, caractéristique d'une tendance haussière","High Hold / High Level, un indicateur de volatilité","Hedge High / Hedge Low, une stratégie de couverture"],correct:1,explain:"HH = Higher High, HL = Higher Low : leur succession définit une tendance haussière."},
+    {q:"Qu'est-ce qui distingue une vraie cassure (breakout) d'une fausse cassure (fakeout) ?",opts:["La couleur de la bougie de cassure","Une clôture nette hors du range, avec un retest qui tient","Le fait que la cassure ait lieu la nuit","Rien, c'est indétectable à l'avance"],correct:1,explain:"Une vraie cassure = clôture nette + volume + retest qui tient. Une fakeout capture les stops puis revient dans le range."},
+    {q:"Combien d'indicateurs maximum un graphique de trading professionnel devrait-il afficher ?",opts:["Le plus possible, pour croiser un maximum de signaux","2-3 maximum","Exactement 1","Au moins 10 pour être fiable"],correct:1,explain:"Un graphique surchargé fait trader vos indicateurs, plus le prix. 2-3 outils suffisent."},
+    {q:"Que désigne la « confluence » dans un trade de qualité professionnelle ?",opts:["L'alignement d'au moins 3 éléments d'analyse indépendants","L'utilisation d'un seul indicateur très fiable","La confluence de deux devises corrélées","Un croisement de moyennes mobiles uniquement"],correct:0,explain:"Un trade pro aligne au moins 3 éléments indépendants : tendance, niveau clé, signal de prix par exemple."},
+    {q:"Un marteau (pin bar) qui apparaît au milieu de nulle part, sans niveau clé à proximité, a-t-il de la valeur ?",opts:["Oui, c'est toujours un signal d'achat fiable","Non, le contexte (emplacement) prime toujours sur le pattern seul","Oui, mais uniquement en Forex","Non, les pin bars n'existent qu'en théorie"],correct:1,explain:"Une bougie n'a de valeur qu'en fonction de son emplacement. Sans contexte (support/résistance majeur), c'est du bruit."}
+  ],
+  3:[
+    {q:"Le marché réagit principalement à quoi lors de la publication d'une donnée macroéconomique ?",opts:["À la valeur absolue de la donnée uniquement","À l'écart entre la donnée publiée et le consensus attendu","Toujours de façon positive si la donnée s'améliore","Il ne réagit jamais aux publications macro"],correct:1,explain:"« Le marché ne réagit pas à la nouvelle, mais à l'écart entre la nouvelle et le consensus anticipé »."},
+    {q:"Un ton « hawkish » de la part d'une banque centrale signifie généralement quoi ?",opts:["Favorable à des taux d'intérêt plus bas","Favorable à des taux d'intérêt plus élevés, souvent positif pour la devise","Une annonce de faillite imminente","Une pause totale des décisions de politique monétaire"],correct:1,explain:"Hawkish (faucon) = ton favorable aux taux hauts, généralement positif pour la devise concernée."},
+    {q:"Que doit-on faire dans les 30 à 60 minutes précédant une annonce rouge (NFP, CPI, FOMC) ?",opts:["Doubler la taille de ses positions pour profiter de la volatilité","Éviter d'ouvrir toute nouvelle position","Retirer tout son capital de son compte","Passer en levier maximum"],correct:1,explain:"Spreads x5-20 et slippage massif pendant les annonces majeures : le protocole interdit toute nouvelle position dans cette fenêtre."},
+    {q:"En période de « risk-off » (aversion au risque), vers quels actifs les flux se dirigent-ils typiquement ?",opts:["Actions et crypto-monnaies","USD, JPY, CHF, or et obligations d'État","Matières premières uniquement","AUD et NZD"],correct:1,explain:"Le risk-off pousse les capitaux vers les valeurs refuges : USD, JPY, CHF, or, obligations d'État."},
+    {q:"Pourquoi être simultanément long EUR/USD, long GBP/USD et short DXY est-il risqué ?",opts:["Car cela nécessite trois comptes de trading différents","Car ce sont en réalité 3 fois le même risque (positions fortement corrélées)","Car ces trois positions ne peuvent pas être ouvertes en même temps","Ce n'est pas risqué, c'est au contraire une diversification"],correct:1,explain:"Ces positions sont corrélées : ce n'est pas 3 trades diversifiés mais 3 fois le même pari, ce qui multiplie le risque réel."}
+  ],
+  4:[
+    {q:"Quel est, selon le cours, le « mécanisme n°1 de destruction de compte » ?",opts:["Le FOMO","Le revenge trading (trading de vengeance après une perte)","La sur-confiance","L'utilisation d'indicateurs"],correct:1,explain:"Le revenge trading crée une spirale : perte → réentrée impulsive taille doublée → perte plus grosse encore."},
+    {q:"Quelle règle mécanique protège concrètement contre le revenge trading ?",opts:["Ne jamais utiliser de stop-loss","2 trades perdants dans la journée → journée de trading terminée","Trader uniquement le week-end","Augmenter la taille après chaque perte pour se refaire plus vite"],correct:1,explain:"La règle des 2 pertes (ou −2/−3 % journalier) arrête automatiquement la journée, sans négociation possible."},
+    {q:"Sur quel critère doit-on juger la qualité d'un trade individuel selon le cours ?",opts:["Uniquement sur son résultat financier (gagné ou perdu)","Sur le respect du processus et du plan, indépendamment du résultat","Sur la rapidité d'exécution","Sur l'avis d'un influenceur trading"],correct:1,explain:"Un trade gagnant en violation du plan est noté C (échec) : on juge le respect du processus, jamais le résultat seul."},
+    {q:"Combien de trades minimum le cours recommande-t-il avant de juger la performance d'une stratégie ?",opts:["3 à 5 trades suffisent", "30 à 50 trades minimum","1 seul trade décisif","100 000 trades"],correct:1,explain:"Le biais de récence pousse à juger trop vite (3 pertes = « stratégie morte »). Il faut un échantillon de 30-50 trades minimum."},
+    {q:"Quel est le rôle principal du journal de trading ?",opts:["Servir de preuve fiscale uniquement","Transformer l'expérience vécue en données exploitables pour progresser","Remplacer l'analyse technique","Impressionner les autres traders sur les réseaux sociaux"],correct:1,explain:"Le journal transforme l'expérience en données, et les données en amélioration : c'est le meilleur mentor du trader."}
+  ],
+  5:[
+    {q:"Quel est le risque maximum recommandé par trade, selon la règle centrale du Module 5 ?",opts:["10 % du capital","1 % du capital","50 % du capital","Il n'y a pas de limite si le setup est excellent"],correct:1,explain:"Risque (€) = Capital × 1 % : c'est le montant maximum que le marché peut vous prendre sur un seul trade."},
+    {q:"Dans quel ordre doit-on procéder pour dimensionner une position ?",opts:["On choisit d'abord la taille de position, puis on place le stop où ça tombe","On place d'abord le stop-loss (niveau technique), puis on calcule la taille avec la formule","On demande à son broker de choisir","On ouvre la position sans stop puis on ajuste"],correct:1,explain:"Le stop se place d'abord (là où le graphique l'exige), la taille se calcule ensuite avec la formule Capital×Risque% / Distance au SL."},
+    {q:"Avec un winrate de 40 % et un RRR moyen de 2, l'espérance mathématique par trade est-elle positive ?",opts:["Non, il faut au moins 50 % de winrate pour être profitable","Oui, l'espérance est d'environ +0,2R par trade","Non, un RRR de 2 est toujours insuffisant","Oui, mais seulement en Forex"],correct:1,explain:"Espérance = (0,40×2) − (1−0,40) = 0,8 − 0,6 = +0,2R : profitable malgré 60 % de trades perdants."},
+    {q:"Après un drawdown de −50 % du capital, quel gain est nécessaire pour revenir au sommet initial ?",opts:["+50 %","+75 %","+100 %","+25 %"],correct:2,explain:"L'asymétrie des pertes est fatale : à −50 %, il faut DOUBLER le capital restant (+100 %) pour revenir à zéro."},
+    {q:"Que prévoit le protocole du cours à −15 % de drawdown ?",opts:["Doubler la taille des positions pour se refaire plus vite","Arrêt total du trading en réel, retour en démo jusqu'à 20 trades conformes","Changer immédiatement de stratégie","Aucune action particulière n'est nécessaire"],correct:1,explain:"À −15 %, le protocole impose l'arrêt du réel et un retour en démo jusqu'à validation de 20 trades conformes au plan."}
+  ],
+  6:[
+    {q:"Dans la stratégie A (Day Trading Breakout Londres/New York), qu'attend-on après la cassure du range avant d'entrer ?",opts:["On entre immédiatement à la cassure, sans attendre","On attend le retest de la borne cassée avec un signal de rejet","On attend la clôture de la session suivante","On entre uniquement si le RSI dépasse 70"],correct:1,explain:"Version conservatrice : cassure clôturée puis retest de la borne avec signal de rejet avant l'entrée — on ne « court » pas après le prix."},
+    {q:"Pourquoi le swing trading (stratégie B) est-il jugé le plus adapté aux débutants sérieux ?",opts:["Parce qu'il rapporte plus vite que le scalping","Signaux plus lents, plus de temps de réflexion, coûts de transaction réduits","Parce qu'il ne nécessite aucun stop-loss","Parce qu'il fonctionne uniquement sur les crypto-monnaies"],correct:1,explain:"Le swing trading laisse le temps de réfléchir, réduit les coûts et reste compatible avec un emploi à temps plein."},
+    {q:"Dans la stratégie C (scalping SMC), que se passe-t-il typiquement juste après un « liquidity sweep » (balayage de liquidité) ?",opts:["Le prix continue toujours dans le sens du balayage","Un retournement rapide se produit fréquemment, une fois les stops déclenchés","Le marché ferme automatiquement","Rien de prévisible ne se passe jamais"],correct:1,explain:"Schéma récurrent : balayage du niveau évident (stop hunt) → retournement rapide, exploité après réintégration confirmée."},
+    {q:"Quel score minimum à la checklist d'exécution (6.4) est requis avant de prendre un trade ?",opts:["5/10 suffisent si la confiance est haute","10/10 — une seule case manquante interdit le trade","7/10 en swing trading, 10/10 en scalping uniquement","La checklist est facultative pour les traders expérimentés"],correct:1,explain:"La checklist exige 10/10 : une seule case manquante suffit à annuler le trade, sans exception ni négociation."},
+    {q:"Selon la feuille de route en 5 phases, combien de temps s'écoule avant d'envisager le passage en réel (capital réduit) ?",opts:["Environ 1 semaine","Environ 7 mois (formation puis backtest puis démo)","Immédiatement après la lecture du guide","Il n'y a pas de délai recommandé"],correct:1,explain:"Formation (mois 1-2) → Backtest (2-4) → Démo (4-7) → Réel micro à partir du mois 7, seulement si les critères de passage sont validés."}
+  ]
+};
+function renderQuiz(containerId,moduleNum){
+  const data=QUIZZES[moduleNum];
+  const container=document.getElementById(containerId);
+  if(!container||!data)return;
+  container.innerHTML=`<div class="quiz-head">🧠 Quiz — Module ${moduleNum}<span class="quiz-sub">Vérifiez vos acquis avant de continuer</span></div><div class="quiz-body"></div><button class="quiz-submit-btn" type="button">Valider mes réponses</button><div class="quiz-result" style="display:none"></div>`;
+  const body=container.querySelector('.quiz-body');
+  data.forEach((item,qi)=>{
+    const qDiv=document.createElement('div');
+    qDiv.className='quiz-q';
+    const p=document.createElement('p');
+    p.className='q-text';
+    p.textContent=(qi+1)+'. '+item.q;
+    const optsDiv=document.createElement('div');
+    optsDiv.className='quiz-opts';
+    item.opts.forEach((opt,oi)=>{
+      const o=document.createElement('div');
+      o.className='quiz-opt';
+      o.textContent=opt;
+      o.tabIndex=0;
+      o.dataset.oi=oi;
+      o.setAttribute('role','button');
+      const pick=()=>{
+        if(optsDiv.classList.contains('locked'))return;
+        [...optsDiv.children].forEach(c=>c.classList.remove('selected'));
+        o.classList.add('selected');
+      };
+      o.addEventListener('click',pick);
+      o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+      optsDiv.appendChild(o);
+    });
+    const explainP=document.createElement('p');
+    explainP.className='q-explain';
+    explainP.style.display='none';
+    qDiv.appendChild(p);qDiv.appendChild(optsDiv);qDiv.appendChild(explainP);
+    body.appendChild(qDiv);
+  });
+  const submitBtn=container.querySelector('.quiz-submit-btn');
+  const resultDiv=container.querySelector('.quiz-result');
+  submitBtn.addEventListener('click',()=>{
+    let score=0;
+    const qDivs=[...body.children];
+    qDivs.forEach((qDiv,qi)=>{
+      const optsDiv=qDiv.querySelector('.quiz-opts');
+      optsDiv.classList.add('locked');
+      const selected=optsDiv.querySelector('.selected');
+      const correctIdx=data[qi].correct;
+      [...optsDiv.children].forEach((c,oi)=>{
+        if(oi===correctIdx)c.classList.add('correct');
+        else if(c===selected)c.classList.add('incorrect');
+      });
+      if(selected&&parseInt(selected.dataset.oi,10)===correctIdx)score++;
+      const explainP=qDiv.querySelector('.q-explain');
+      explainP.textContent='💡 '+data[qi].explain;
+      explainP.style.display='block';
+    });
+    const pct=Math.round(score/data.length*100);
+    resultDiv.style.display='block';
+    resultDiv.className='quiz-result '+(pct>=70?'good':pct>=40?'mid':'bad');
+    const msg=pct>=70?'Excellent, notions acquises ✓':pct>=40?'Pas mal, mais relisez les points ratés avant de continuer.':'Il vaut mieux relire le module avant de continuer.';
+    resultDiv.innerHTML=`<div class="qr-score">${score} / ${data.length}</div><div class="qr-msg">${msg}</div><button class="quiz-retry-btn" type="button">↺ Recommencer le quiz</button>`;
+    submitBtn.style.display='none';
+    resultDiv.querySelector('.quiz-retry-btn').addEventListener('click',()=>renderQuiz(containerId,moduleNum));
+  });
+}
+[1,2,3,4,5,6].forEach(n=>renderQuiz('quiz'+n,n));
+document.querySelectorAll('.quiz').forEach(el=>obs.observe(el));
+
+// ---------- PWA: service worker + install prompt ----------
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+  });
+}
+let deferredInstallPrompt=null;
+const installBtn=document.getElementById('installBtn');
+const installToast=document.getElementById('installToast');
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  installBtn.classList.add('show');
+});
+installBtn.addEventListener('click',async()=>{
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    installBtn.classList.remove('show');
+  }else{
+    installToast.classList.toggle('show');
+  }
+});
+window.addEventListener('appinstalled',()=>{installBtn.classList.remove('show');installToast.classList.remove('show')});
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(isIOS&&!isStandalone){installBtn.classList.add('show');installBtn.textContent='📲 Installer l’app';}
+</script>
+</body>
+</html>
